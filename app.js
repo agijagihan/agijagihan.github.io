@@ -120,17 +120,24 @@ function updateText(){
  '<a href="mailto:'+esc(d.email)+'?subject=Guestbook&body='+encodeURIComponent(t('필명\n감상\n공개 동의 여부','Pen name\nMessage\nPermission to publish'))+'">'+t('방명록 보내기','Send a guestbook message')+'</a><div class="muted">'+t('공개에 동의한 글만 작가가 확인 후 게시합니다.','Only messages with permission are published after review.')+'</div>'
  $('#contact p').innerHTML=t(intro,'For exhibitions, artwork inquiries and collaborations,<br>please get in touch below.')
  const [mail,phone,links,shop]=contactRows
- for(const [row,value,url] of [[mail,d.email,'mailto:'+d.email],[phone,d.phone,'tel:'+d.phone.replace(/[^\d+]/g,'')],[shop,'Marpple Shop',d.links.Shop]]){
+ for(const [row,value,url] of [[mail,d.email,'mailto:'+d.email],[phone,d.phone,'tel:'+d.phone.replace(/[^\d+]/g,'')],[shop,t('마플샵','Marpple Shop'),d.links.Shop]]){
   row.hidden=!url||!value
-  row.querySelector('a').textContent=value
+  row.querySelector(row===shop?'a span':'a').textContent=value
   row.querySelector('a').href=url||''
  }
+ const labels={Instagram:'인스타그램',TikTok:'틱톡',Facebook:'페이스북',Brunch:'브런치','E-mail':'메일'}
  for(const bar of all('.social-icons')){
   bar.replaceChildren()
   for(const [name,url] of Object.entries({...d.links,'E-mail':'mailto:'+d.email})){
    if(name==='Shop'||!url)continue
    let a=Array.from(socials.children).find(el=>el.title===name)?.cloneNode(true)
    if(!a){a=document.createElement('a');a.textContent='↗';a.title=name;a.ariaLabel=name}
+   if(links.contains(bar)){
+    const label=document.createElement('span')
+    label.textContent=t(labels[name]||name,name)
+    a.removeAttribute('aria-label')
+    a.append(label)
+   }
    a.href=url;bar.append(a)
   }
  }
