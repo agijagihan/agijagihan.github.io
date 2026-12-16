@@ -1,0 +1,121 @@
+﻿<!doctype html><html lang="ko"><meta charset="utf-8">
+<meta name="robots" content="noindex"><title>한연진 포트폴리오 편집</title>
+<style>
+body{margin:auto;max-width:1060px;background:#f7f5ef;color:#213832;font:16px/1.6 "Malgun Gothic",sans-serif;padding:24px}
+header{position:sticky;top:0;background:#f7f5ef;padding:12px 0;border-bottom:1px solid #ccc}
+article{display:grid;grid-template-columns:180px 1fr;gap:25px;margin:20px 0;background:white;padding:18px}
+img{width:100%;max-height:230px;object-fit:contain}
+label{display:block;font-size:14px;margin:5px 0}
+input,textarea,button,select{padding:8px;border:1px solid #ccc;font:inherit;box-sizing:border-box}
+input,textarea{width:100%}textarea{height:160px}
+button{cursor:pointer;background:#244f43;color:white}button:disabled{opacity:.5}button:hover{background:#556b59}
+</style>
+<h1>HAN YEON JIN · 홈페이지 편집</h1>
+<p>Edge 또는 Chrome에서 site 폴더를 선택하세요. 저장 후 index.html을 열어 확인하고 GitHub에 반영하세요.</p>
+<header><button id="openSite">폴더 열기</button>
+<select id="mode"><option value="painting">회화</option><option value="character">일러스트</option><option value="story">스토리 · 방명록</option><option value="cv">이력</option><option value="info">작가 글 · 연락처 · 대표작</option></select>
+<button id="add" disabled>추가</button> <button id="save" disabled>로컬 저장</button> <span id="status"></span></header>
+<main></main>
+<script>
+if(location.protocol!=='file:'){document.body.textContent='로컬 폴더에서 editor.html을 열어 주세요.';throw Error('Local only')}
+const $=s=>document.querySelector(s),main=$('main'),mode=$('#mode')
+let root,art,data,dirty=false,pending=new Map(),source
+function statusText(s){$('#status').textContent=s}
+function mark(){dirty=true;statusText('저장 전')}
+onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}}
+async function read(){return (await (await root.getFileHandle('content.js')).getFile()).text()}
+$('#openSite').onclick=async()=>{
+ try{
+ root=await showDirectoryPicker({mode:'readwrite'})
+ source=await read()
+ data=JSON.parse(source.slice(source.indexOf('=')+1))
+ art=await root.getDirectoryHandle('art')
+ $('#openSite').disabled=true;$('#save').disabled=false
+ draw();statusText('열림')
+ }catch(e){alert('site 폴더와 쓰기 권한을 확인하세요. '+e.message)}
+}
+function field(box,title,obj,k,lines=false){
+ const label=document.createElement('label'),input=document.createElement(lines?'textarea':'input')
+ label.textContent=title
+ input.value=Array.isArray(obj[k])?obj[k].join(k==='featured'?', ':'\n'):obj[k]??''
+ input.oninput=()=>{
+ obj[k]=k==='featured'?input.value.split(',').map(Number):k==='rows'?input.value.split('\n'):input.value
+ mark()
+ }
+ label.append(input);box.append(label)
+}
+function draw(){
+ if(!data)return
+ const key=mode.value,list=data[key]
+ main.replaceChildren();window.scrollTo(0,0);$('#add').disabled=key==='info'
+ if(key==='info'){
+ field(main,'첫 화면 작품 번호를 쉼표로 구분해 주세요',data,'featured')
+ for(let i of [0,1]){
+ field(main,i?'첫 문장 EN':'첫 문장 KO',data.quote,i)
+ ;['철학','작가 소개','작가 노트'].forEach((label,j)=>field(main,label+(i?' EN':' KO'),i?data.english:data.bio,j,true))
+ }
+ field(main,'이메일',data,'email');field(main,'전화',data,'phone')
+ for(let name of Object.keys(data.links))field(main,name+' (비우면 삭제)',data.links,name)
+ let btn=document.createElement('button');btn.textContent='링크 추가'
+ btn.onclick=()=>{let name=prompt('서비스 이름');if(name&&!(name in data.links)){data.links[name]='';mark();draw()}}
+ main.append(btn);return
+ }
+ list.forEach((w,i)=>{
+ let box=document.createElement('article'),left=document.createElement('div'),right=document.createElement('div')
+ box.append(left,right);main.append(box)
+ if(w.id){
+ let photo=new Image();photo.src=pending.has('t'+w.id+'.webp')?URL.createObjectURL(pending.get('t'+w.id+'.webp')):'art/t'+w.id+'.webp'
+ left.append(photo,'번호 '+w.id,document.createElement('br'))
+ for(let [k,title] of Object.entries({title:'작품명',year:'제작 연도',size:'크기',medium:'재료',series:'연작'}))field(right,title,w,k)
+ }else if(key==='cv'){
+ field(right,'분류',w,'head');field(right,'한 줄에 한 건씩 날짜 | 이력',w,'rows',true)
+ }else{
+ field(right,'날짜',w,'date');field(right,'구분 (전시, 작업 기록, 생각, 공지, 방명록 등)',w,'type');field(right,'제목 또는 필명',w,'title');field(right,'본문',w,'body',true)
+ }
+ let btn=document.createElement('button');btn.textContent='목록에서 빼기'
+ btn.onclick=()=>{if(confirm('목록에서 제외할까요? 이미지 파일은 남습니다.')){list.splice(i,1);if(w.id)data.featured=data.featured.filter(id=>id!==w.id);mark();draw()}}
+ left.append(btn)
+ })
+}
+mode.onchange=draw
+async function webp(img,width,quality){
+ let c=document.createElement('canvas'),scale=Math.min(1,width/Math.max(img.width,img.height))
+ c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale)
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height)
+ return new Promise((ok,fail)=>c.toBlob(blob=>blob?ok(blob):fail(Error('이미지 변환 실패')),'image/webp',quality))
+}
+$('#add').onclick=()=>{
+ let k=mode.value
+ if(k==='story'||k==='cv'){data[k].unshift(k==='story'?{date:'',type:'',title:'',body:''}:{head:'',rows:[]});mark();draw();return}
+ let file=document.createElement('input');file.type='file';file.accept='image/jpeg,image/png,image/webp'
+ file.onchange=async()=>{
+ try{
+ $('#save').disabled=true
+ const img=await createImageBitmap(file.files[0]),id=Date.now()
+ pending.set(id+'.webp',await webp(img,2400,.92));pending.set('t'+id+'.webp',await webp(img,640,.85))
+ img.close();data[k].unshift({id,title:'',year:'',size:'',medium:'',series:''});mark();draw()
+ }catch(e){alert(e.message)}finally{$('#save').disabled=false}
+ }
+ file.click()
+}
+async function write(folder,name,body){
+ const stream=await (await folder.getFileHandle(name,{create:true})).createWritable()
+ await stream.write(body);await stream.close()
+}
+$('#save').onclick=async()=>{
+ try{
+ if(await read()!==source)throw Error('다른 곳에서 변경되었습니다. 새로 열어 주세요.')
+ const copy=structuredClone(data)
+ for(let [k,v] of Object.entries(copy.links)){
+ if(!v)delete copy.links[k]
+ else if(!/^https:\/\//i.test(v))throw Error('https 주소를 확인하세요. '+k)
+ }
+ if(copy.featured.some(id=>!copy.painting.some(w=>w.id===id)))throw Error('대표작 번호를 확인하세요.')
+ if(copy.painting.some(w=>w.year&&!/^\d{4}$/.test(w.year)))throw Error('연도는 네 자리 숫자 또는 빈칸으로 입력하세요.')
+ const text='window.portfolio = '+JSON.stringify(copy,null,2)
+ for(let [name,body] of pending)await write(art,name,body)
+ await write(root,'content.js',text)
+ source=text;pending.clear();dirty=false;statusText('저장 완료')
+ }catch(e){alert(e.message)}
+}
+</script></html>
