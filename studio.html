@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>STORY · 작가 작업실</title>
+<style>
+*{box-sizing:border-box}body{margin:5vh auto;padding:0 18px;max-width:780px;background:#fdfcf9;color:#302f2d;font:15px/1.75 "Malgun Gothic",sans-serif}header,.row,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.row{border-bottom:1px solid #dedbd4;padding:16px 0}h1{font:30px Georgia;letter-spacing:.12em;margin:0 auto 0 0}small,time,#message{color:#766957}button,.attach,select,input,textarea{font:inherit;color:inherit;background:transparent;border:1px solid #d4d1ca;border-radius:8px;padding:7px 14px;min-height:40px}button,.attach{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;font-size:14px;border-radius:22px;transition:background .2s}button:hover,.attach:hover{background:#ece8e0}.primary{background:#302f2d;color:white;border:0;padding-inline:20px}.primary:hover{background:#554d42}input,textarea{display:block;width:100%;margin:14px 0;background:white;font-size:16px}textarea{min-height:32vh;resize:vertical}#title{font-size:21px;border:0;border-bottom:1px solid #ddd;border-radius:0;background:none}.row div{flex:1;overflow-wrap:anywhere}.row button{border:0;padding:8px;min-width:40px}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}article{white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%;display:block;margin:18px auto}#thumbs img{max-height:112px;margin:0}.actions{margin-top:18px}.actions>:last-child{margin-left:auto}button:disabled{opacity:.5}[hidden]{display:none!important}@media(max-width:650px){button,.attach,.row button,select{min-height:44px;min-width:44px;padding-inline:12px}h1{font-size:23px}}
+article,summary{overflow-wrap:anywhere}summary{cursor:pointer}#notes article{margin-top:18px}#notes>button{margin:16px 0}</style>
+<header><h1 class="page-heading">STORY</h1><button hidden id="logout">로그아웃</button><button hidden class="primary" id="add">＋ 글쓰기</button></header>
+<p role="status" id="message"></p>
+<div id="login">작가 전용 · GitHub 인증<input type="password" autocomplete="off" id="key" aria-label="GitHub 토큰" placeholder="이 저장소 전용 토큰"><button id="enter" class="primary">로그인</button></div>
+<section hidden id="list"></section>
+<section hidden id="edit"><select id="type" aria-label="분류"><option>공지</option><option>작업 노트</option><option>일상</option></select>
+<input id="title" placeholder="제목" maxlength="150" aria-label="제목"><textarea id="body" placeholder="오늘의 이야기를 남겨보세요." aria-label="본문"></textarea>
+<label class="attach"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></svg>사진 첨부<input hidden id="files" type="file" accept="image/*" multiple></label>
+<div id="thumbs" class="actions"></div><div class="actions"><button id="cancel">목록</button><button id="draft">임시저장</button><button id="preview">미리보기</button></div></section>
+<section hidden id="review"><article></article><div class="actions"><button id="back">다시 수정</button><button id="publish" class="primary">등록</button></div></section>
+<section id="notes" hidden></section>
+<section id="composeNote" hidden><h2 id="noteHeading"></h2>
+<label id="oldLabelBox">기존 글을 보관할 제목 또는 연도<input id="oldLabel" maxlength="100"></label>
+<label>이 글의 보관용 제목 또는 연도<input id="noteLabel" maxlength="100"></label>
+<label>한국어<textarea id="koNote"></textarea></label>
+<label>English<textarea id="enNote"></textarea></label>
+<div class="actions"><button id="leaveNote">취소</button><button class="primary" id="checkNote">미리보기</button></div></section>
+<section id="reviewNote" hidden><div id="noteResult"></div><div class="actions"><button id="returnNote">돌아가기</button><button id="saveNote" class="primary">등록</button></div></section><script src="content.js?v=20261217zs"></script><script src="studio.js?v=20261217zs"></script></html>

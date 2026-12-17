@@ -13,7 +13,8 @@ window.portfolio = {
       "year": "2026",
       "size": "273 × 116.8 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "mobile": true
     },
     {
       "id": 41,
@@ -21,7 +22,8 @@ window.portfolio = {
       "year": "2026",
       "size": "15 × 15 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 46,
@@ -29,7 +31,8 @@ window.portfolio = {
       "year": "2026",
       "size": "90.9 × 72.7 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "mobile": true
     },
     {
       "id": 51,
@@ -45,7 +48,8 @@ window.portfolio = {
       "year": "2026",
       "size": "15 × 15 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 70,
@@ -53,7 +57,8 @@ window.portfolio = {
       "year": "2026",
       "size": "15 × 15 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 78,
@@ -61,7 +66,8 @@ window.portfolio = {
       "year": "2026",
       "size": "45.5 × 53 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 80,
@@ -93,7 +99,9 @@ window.portfolio = {
       "year": "2026",
       "size": "27.3 × 22 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true,
+      "mobile": true
     },
     {
       "id": 88,
@@ -109,7 +117,8 @@ window.portfolio = {
       "year": "2025",
       "size": "12 × 12 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 45,
@@ -117,7 +126,8 @@ window.portfolio = {
       "year": "2025",
       "size": "15 × 15 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 56,
@@ -125,7 +135,8 @@ window.portfolio = {
       "year": "2025",
       "size": "12 × 12 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 58,
@@ -133,7 +144,8 @@ window.portfolio = {
       "year": "2025",
       "size": "27.3 × 22 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 59,
@@ -149,7 +161,8 @@ window.portfolio = {
       "year": "2025",
       "size": "27.3 × 22 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 61,
@@ -157,7 +170,8 @@ window.portfolio = {
       "year": "2025",
       "size": "22 × 22 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 62,
@@ -173,7 +187,8 @@ window.portfolio = {
       "year": "2025",
       "size": "34.8 × 27.3 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 67,
@@ -181,7 +196,8 @@ window.portfolio = {
       "year": "2025",
       "size": "22 × 27.3 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 68,
@@ -197,7 +213,8 @@ window.portfolio = {
       "year": "2025",
       "size": "12 × 12 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 71,
@@ -213,7 +230,8 @@ window.portfolio = {
       "year": "2025",
       "size": "22 × 27.3 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 73,
@@ -221,7 +239,8 @@ window.portfolio = {
       "year": "2025",
       "size": "22 × 27.3 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 74,
@@ -229,7 +248,8 @@ window.portfolio = {
       "year": "2025",
       "size": "22 × 27.3 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 75,
@@ -237,7 +257,8 @@ window.portfolio = {
       "year": "2025",
       "size": "27.3 × 22 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 76,
@@ -245,7 +266,8 @@ window.portfolio = {
       "year": "2025",
       "size": "27.3 × 22 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 77,
@@ -269,7 +291,8 @@ window.portfolio = {
       "year": "2025",
       "size": "90 × 70 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 94,
@@ -277,7 +300,8 @@ window.portfolio = {
       "year": "2025",
       "size": "23 × 20 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 95,
@@ -309,7 +333,8 @@ window.portfolio = {
       "year": "2024",
       "size": "15 × 15 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 49,
@@ -341,7 +366,8 @@ window.portfolio = {
       "year": "2024",
       "size": "72.7 × 60.6 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 63,
@@ -373,7 +399,8 @@ window.portfolio = {
       "year": "2024",
       "size": "40 × 40 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 85,
@@ -405,7 +432,8 @@ window.portfolio = {
       "year": "2023",
       "size": "44 × 13 cm",
       "medium": "Acrylic Gouache, Colored Pencils (Paper Flowerpot Template)",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 48,
@@ -413,7 +441,8 @@ window.portfolio = {
       "year": "2023",
       "size": "62.5 × 47.5 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 54,
@@ -437,7 +466,8 @@ window.portfolio = {
       "year": "2026",
       "size": "15.8 × 15.8 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 91,
@@ -445,7 +475,8 @@ window.portfolio = {
       "year": "2026",
       "size": "15.8 × 15.8 cm",
       "medium": "Vinyl paint on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 92,
@@ -453,7 +484,8 @@ window.portfolio = {
       "year": "2026",
       "size": "15 × 15 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 93,
@@ -461,7 +493,8 @@ window.portfolio = {
       "year": "2026",
       "size": "15 × 15 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true
     },
     {
       "id": 96,
@@ -469,7 +502,8 @@ window.portfolio = {
       "year": "2026",
       "size": "162.2 × 130.3 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "mobile": true
     },
     {
       "id": 97,
@@ -477,7 +511,8 @@ window.portfolio = {
       "year": "2026",
       "size": "60.0 × 45.5 cm",
       "medium": "Oil on Canvas",
-      "series": ""
+      "series": "",
+      "mobile": true
     },
     {
       "id": 99,
@@ -715,14 +750,14 @@ window.portfolio = {
     }
   ],
   "bio": [
-    "우리가 인식하는 것이 존재의 전부는 아니라고 생각한다.\n나는 상상력을 통해 인간의 내면과 아직 알지 못하는 존재의 가능성을 탐구하고, 보이지 않는 것에 색과 형태를 부여한다.\n나에게 회화는 새로운 것을 발견하고, 나 자신을 이해하며, 끊임없이 탐구하고 성장해 나가는 과정이다.",
-    "한연진(아기자기한, agijagiHAN)은 인간의 내면과 존재의 가능성에 관심을 가지고, 보이지 않는 것을 다양한 형상으로 표현하는 회화 작가이다.\n시각디자이너 출신으로, 작은 낙서와 캐릭터 작업에서 시작하여 색연필 일러스트레이션을 거쳐 회화로 작업 영역을 확장해 왔다.\n오래전부터 눈에 보이지 않는 존재와 현실 너머의 세계에 호기심을 가지고 있었으며, 초기에는 상상 속 존재 ‘윙디’를 중심으로 꿈과 기억, 내면의 이야기를 표현했다. 이후 어린 시절의 감정과 성장 과정에서 비롯된 마음의 상태를 돌아보며 인간의 내면에 대한 관심을 깊게 발전시켜 왔다.\n작업이 발전하면서 가면을 쓴 존재, 거대한 바위손, 이름 없는 구름산 등 익숙한 대상의 경계를 넘나드는 새로운 형상들이 등장하였다. 최근에는 특정한 생물로 규정하기 어려운 유기적 형태를 통해 인간의 내면을 구성하는 요소와 다양한 존재의 가능성에 주목하고 있다.\n섬세한 색채와 몽환적인 분위기, 익숙함과 낯섦이 공존하는 형상을 바탕으로 자신만의 회화적 표현을 발전시켜 왔으며, 다양한 재료와 조형적 실험을 통해 작업의 영역을 지속적으로 넓혀가고 있다.",
-    "우리는 자신에 대해 얼마나 알고 있을까. 그리고 우리가 인식하는 세계가 존재의 전부일까.\n나의 작업은 나 자신을 이해하고 싶다는 마음에서 시작되었다.\n어린 시절의 기억과 감정, 마음의 결핍, 그리고 내가 경험하지 못한 삶에 대한 갈망은 상상 속의 세계를 만들어 내는 출발점이 되었다.\n그림 속 어린아이와 작은 존재들을 통해 현실에서 경험하지 못했던 순간들을 상상하고, 마음속에 머물러 있던 감정들을 오랫동안 마주해 왔다.\n시간이 흐르면서 나의 관심은 개인적인 감정과 이야기에서 인간의 내면이라는 더 넓은 세계로 확장되었다.\n인간은 자신이 알고 있는 모습만으로 이루어진 존재가 아니며, 마음속에는 스스로도 인식하지 못하는 수많은 모습과 가능성이 존재한다고 생각한다.\n나는 인간의 내면을 하나의 세계로 상상한다.\n그곳에는 서로 다른 존재들이 살아가고, 익숙한 자연은 새로운 모습으로 변형되며, 현실의 언어로는 쉽게 정의할 수 없는 형태들이 존재한다.\n내면의 아이, 꿈과 상상 속에 살아가는 생명체, 특정한 생물로 규정할 수 없는 낯선 유기체들은 이러한 탐구의 과정에서 나타난 형상들이다.\n나는 눈에 보이지 않는 것에 색과 형태, 공간을 부여한다.\n머릿속을 끊임없이 맴도는 상상과 호기심, 고민, 다양한 생각들은 그림 속에서 하나의 세계가 된다.\n때로는 이야기를 통해 존재를 상상하고, 때로는 색채와 질감, 반복되는 여러 형태 속에서 예상하지 못한 존재를 발견하기도 한다.\n최근에는 인간의 내면을 구성하는 요소들과 그 관계에도 관심을 가지고 있다.\n보이지 않는 마음에도 각기 다른 형태와 구조가 있다면 어떤 모습일까. 서로 다른 존재들은 어떻게 변화하고 관계를 맺으며 하나의 마음을 이루는 것일까.\n그림 속 존재들이 반드시 특정한 감정을 상징하거나 하나의 의미로 해석되기를 바라지는 않는다. 그것들은 각자의 형태와 성질을 지닌 독립적인 존재이며, 내가 상상한 수많은 가능성 중 하나의 모습이다.\n현실에서 볼 수 없다는 이유만으로 존재의 가능성까지 부정할 수 있을까.\n상상은 우리가 알고 있는 현실과 자신을 넘어, 아직 인식하지 못한 세계를 탐색하는 하나의 방법이라고 생각한다.\n나에게 회화는 그 세계를 발견하고 기록하는 과정이다.\n나는 앞으로도 보이지 않는 것과 아직 이름 붙여지지 않은 존재들을 탐구하며, 그 안에서 인간과 세계의 또 다른 가능성을 발견하고자 한다.\n그리고 나의 그림을 마주하는 사람들 역시 자신만의 상상을 통해 그곳에서 또 다른 세계를 발견할 수 있기를 바란다.\n- 한연진(agijagiHAN) -"
+    "\n인간의 마음을 하나의 살아 있는 세계로 상상하고, 그 안에 존재하는 존재와 풍경을 회화로 탐구하는 작가.\n\n나는 하나의 답을 정해 놓고 작업하지 않는다. \n창작하는 과정에서 새로운 질문을 발견하고, 그 질문을 따라 또 다른 작업으로 나아간다. \n작품의 변화는 내가 세상을 바라보는 시선의 변화이기도 하다.\n",
+    "아기자기한(한연진)은 눈에 보이지 않는 것들에 대한 호기심과 철학적 질문을 바탕으로 인간의 내면과 미지의 세계를 탐구하는 회화 작가이다.\n마음을 단순한 감정의 집합이 아닌, 다양한 존재들이 유기적으로 관계 맺으며 살아가는 하나의 세계로 바라본다.\n\n어린 시절부터 화가를 꿈꾸었던 작가는 디자인 분야에서 활동하다가 육아 중 어린 아들의 모습을 담은 작은 낙서를 계기로 다시 창작을 시작했다. \n아들의 순수하고 사랑스러운 순간을 간직하고자 상상 속 존재 ‘윙디’와 친구들, 그리고 그들이 살아가는 세계를 창작했으며, \n색연필 일러스트레이션과 디지털 작업, 다양한 협업을 통해 캐릭터 일러스트 작가로 활동했다. \n이후 상상하는 세계가 넓어짐에 따라 자연스럽게 회화로 작업 영역을 확장해 왔다.\n삶의 변화와 함께 작품 속 존재도 성장했다. \n아들을 모티브로 탄생한 윙디는 점차 작가의 어린 시절과 감정을 담은 내면의 아이로 변화했으며, 나아가 타인의 마음을 보듬는 존재로 그 의미가 확장되었다. \n이후 내면의 아이가 살아가는 세계에 대한 궁금증은 새로운 존재와 풍경에 대한 상상으로 이어졌고, 작업의 관심은 점차 인간의 마음과 자아, \n존재에 대한 근원적인 질문으로 깊어졌다.\n\n글쓰기와 회화는 작가의 창작 과정에서 유기적으로 연결된다. \n글을 통해 끊임없이 떠오르는 생각과 감정을 정리하고 이야기와 세계관을 발전시키며, 이를 회화로 구현한다. \n그 과정에서 발견한 새로운 질문은 다시 글과 다음 작품으로 이어지며 작업 세계를 확장한다. \n섬세한 색채와 따뜻하고 몽환적인 분위기, 익숙함과 낯섦이 공존하는 유기적 형상과 비현실적인 풍경은 아기자기한(한연진)작가의 주요 작품 특징이다.\n\n국내외 전시와 아트페어를 통해 활동 영역을 넓혀 왔다. \n2025년 태국 방콕 Liberty of Art Gallery의 여성 작가 초대 단체전 《Land of the Empress》에 참여했으며, \n2026년에는 대상문화재단 주관·후원 작가로 선정되어 초대 개인전 《숨겨진 세계로의 초대》를 개최했다. \n2027년에는 아산 당림 미술관 초대전을 앞두고 있다.\n",
+    "어린 시절의 기억과 감정, 마음의 결핍, 그리고 경험하지 못했던 삶에 대한 갈망은 상상 속 세계를 확장하는 계기가 되었다. \n나는 이 과정을 통해 오랫동안 마음속 깊이 응어리져 있던 감정들을 다시 마주할 수 있었다.\n나의 작업은 하나의 주제에 머무르지 않고 계속 변화해 왔다. \n그림을 통해 나 자신의 마음을 보듬었던 것처럼, 다른 사람들의 마음도 그림을 통해 보듬어 주고 싶었다.\n그 과정에서 마음의 변화에 따라 나와 타인의 말과 행동도 달라지는 모습을 보며, \n눈에 보이지 않는 마음이 인간에게 이토록 큰 영향을 미친다는 사실에 놀라움과 궁금증을 느꼈다. \n이러한 경험은 인간의 마음 자체에 대한 관심으로 이어졌으며, 작업을 지속할수록 새로운 의문과 호기심은 꼬리에 꼬리를 물고 이어졌다.\n\n마음과 내면, 생각과 감정은 눈으로 직접 볼 수 없다. 하지만 누구나 경험하고 느낀다. \n그렇다면 눈에 보이지 않는 것은 존재한다고 해야 할까, 존재하지 않는다고 해야 할까? \n눈에 보이는 것만이 존재한다고 말할 수 있는 것일까?\n나는 우리가 인식하는 것만이 존재의 전부가 아니라고 생각한다.\n\n자신조차 인식하지 못하는 내면은 얼마나 복잡할까?\n만약 그것을 볼 수 있다면 어떤 형태와 구조를 가지고 있을까? \n눈에 보이지 않는 것들은 어떠한 방식으로 인간의 내면에 존재하는 것일까?\n그렇다면 인간은 스스로에 대해 얼마나 알고 있을까?\n\n이처럼 인간의 내면과 존재에 대한 호기심에서 비롯된 철학적 질문은 작업과 탐구를 지속하게 하는 원동력이 된다.\n나는 쉽게 답할 수 없는 수많은 질문을 떠올리며 언젠가부터 인간의 내면을 하나의 세계로 상상하기 시작했다.\n그곳에는 서로 다른 존재들이 살아가고, 익숙한 자연은 새로운 모습으로 변형되며, 현실의 언어로는 쉽게 정의할 수 없는 형태들이 존재한다. \n내면의 아이, 꿈과 상상 속에 살아가는 존재들, 특정한 생물로 규정할 수 없는 낯선 유기체들은 이러한 탐구의 과정에서 나타난 형상들이다.\n\n나는 탐구 과정에서 발견한 생각과 떠오른 상상을 이야기나 글로 남기고, \n눈으로 보거나 만질 수 없는 미지의 영역과 존재를 캔버스 위로 끌어내어 색과 형태, 공간을 부여한다.\n그림 속 존재들이 반드시 특정한 감정을 상징하거나 하나의 의미로 해석되기를 바라지는 않는다. \n그것들은 각자의 형태와 성질을 지닌 독립적인 존재이며, 내가 상상한 수많은 가능성 중 하나의 모습이다.\n\n나에게 회화는 존재하지만 눈에 보이지 않는 것들을 시각적으로 드러내고, 미지의 세계를 탐색하는 언어이다.\n늘 새로운 것을 발견하고 창조하며, 감정과 마음을 지닌 인간의 복잡한 내면을 끝없이 탐구하고 스스로 성장해 나간다.\n"
   ],
   "english": [
     "I believe that what we perceive is only part of what exists. Through imagination I explore the inner lives of human beings and the possibilities of beings still unknown to us. I give colour and form to the invisible. Painting is how I discover, come to understand myself, and keep growing.",
     "Han Yeon Jin (agijagiHAN) is a painter based in the Republic of Korea. Originally a visual designer, she began with small sketches and characters, moving through coloured pencil illustration into painting.\nHer early work explored dreams, memories and inner life through Wingdy, an imaginary being. Revisiting childhood emotions deepened her interest in the inner worlds of others. Masked figures, enormous hands of stone and nameless mountains of cloud began to appear. More recently she has explored the elements of the psyche through organic forms that resist classification.\nDelicate colour and an atmosphere at once familiar and strange run through her paintings as she continues to experiment with materials and form.",
-    "How much do we know about ourselves? Is the world we perceive all that exists?\nMy work began with a desire to understand myself. Childhood memories, unmet needs and a longing for lives I had never lived gave rise to imaginary worlds. Through children and small beings in my paintings, I imagined moments I had missed and spent time with feelings that lingered.\nMy interest has gradually expanded from personal stories to the inner life we all carry. I imagine it as a world where different beings live, nature takes unfamiliar shapes and forms exist for which we have no words. The inner child, creatures of dreams and strange organisms have all emerged from this search.\nI give colour, form and space to the invisible. Sometimes a story suggests a being. Sometimes one appears unexpectedly in colour, texture or repetition. Lately I have been wondering what structures the invisible mind might have. How do its inhabitants change, relate to one another and form a single mind?\nI leave their meanings open. Each has its own form and nature, one of countless possibilities. Can we rule out something simply because we cannot see it?\nImagination lets us explore beyond the world and the selves we know. Painting is how I discover and record that territory. As I continue to seek out what is invisible and yet unnamed, I hope those who encounter my paintings discover worlds of their own.\n— Han Yeon Jin"
+    "How much do we know about ourselves? Is the world we perceive all that exists?\nMy work began with a desire to understand myself. Childhood memories, unmet needs and a longing for lives I had never lived gave rise to imaginary worlds. Through children and small beings in my paintings, I imagined moments I had missed and spent time with feelings that lingered.\nMy interest has gradually expanded from personal stories to the inner life we all carry. I imagine it as a world where different beings live, nature takes unfamiliar shapes and forms exist for which we have no words. The inner child, creatures of dreams and strange organisms have all emerged from this search.\nI give colour, form and space to the invisible. Sometimes a story suggests a being. Sometimes one appears unexpectedly in colour, texture or repetition. Lately I have been wondering what structures the invisible mind might have. How do its inhabitants change, relate to one another and form a single mind?\nI leave their meanings open. Each has its own form and nature, one of countless possibilities. Can we rule out something simply because we cannot see it?\nImagination lets us explore beyond the world and the selves we know. Painting is how I discover and record that territory. As I continue to seek out what is invisible and yet unnamed, I hope those who encounter my paintings discover worlds of their own."
   ],
   "cv": [
     {
@@ -869,6 +904,14 @@ window.portfolio = {
     "TikTok": "https://www.tiktok.com/@agijagi_han",
     "Facebook": "https://www.facebook.com/agijagiHAN",
     "Brunch": "https://brunch.co.kr/@agijagihan",
-    "Shop": "https://marpple.shop/kr/agijagihan"
+    "Shop": "https://marpple.shop/kr/agijagihan",
+    "YouTube": "https://www.youtube.com/@agijagiHAN"
+  },
+  "artistLineBreaks": {
+    "bio": {
+      "0": true,
+      "1": true,
+      "2": true
+    }
   }
 }

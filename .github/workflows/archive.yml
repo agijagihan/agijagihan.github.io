@@ -1,0 +1,29 @@
+name: Portfolio archive
+on:
+  schedule:
+    - cron: '17 17 * * 0'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check published files
+        run: |
+          size=$(du -sm --exclude=.git . | cut -f1)
+          echo "Portfolio · $size MiB" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$size" -ge 750 ]; then echo "::warning::Portfolio is $size MiB. Review media storage."; fi
+      - if: github.event_name != 'push'
+        run: git archive HEAD -o portfolio.zip
+      - if: github.event_name != 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-${{ github.run_id }}
+          path: portfolio.zip
+          retention-days: 14

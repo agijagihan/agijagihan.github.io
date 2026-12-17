@@ -69,3 +69,7 @@ git push origin main
 ## 검색 및 도메인
 
 검색 정보는 index.html, robots.txt, sitemap.xml에 있습니다. 실제 검색 등록은 사이트 소유자가 Google Search Console 및 네이버 서치어드바이저에서 소유 확인 후 사이트맵을 제출합니다. 별도 도메인은 연결하지 않았습니다. 추후 도메인 소유권과 DNS 설정을 확인한 뒤 GitHub Pages에서 연결하고 위 세 파일의 주소도 변경하세요.
+## 20261217i 관리 안내
+- 회화와 일러스트는 12점씩 표시합니다. sold가 true인 작품에만 판매완료와 SOLD가 표시됩니다. 새 작품은 편집기에서 원본을 보존하며 WebP 기본·m·t 파일을 생성합니다. 배포할 때 세 파일을 모두 포함하세요. mobile이 true인 대표작은 작은 화면에서 m 파일을 씁니다. 외부 저장소가 필요할 때 portfolio.artBase에 끝이 /인 HTTPS 기본 주소를 지정할 수 있습니다. 동일 파일명 체계를 유지하고 먼저 사본으로 확인하세요.
+- 새 STORY는 stories.json과 media/stories에서 관리합니다. 기존 전시 기록은 content.js에 있습니다. 작업실 변경 시 studio.html에 연결한 studio.js 버전도 올리세요. 새 글 등록 이후에는 원격 변경을 먼저 백업하고 동기화하세요.
+- 로컬 편집기는 기존 데이터를 .local-backup에 보관합니다. 공개 저장소에 포함하지 마세요. Portfolio archive 워크플로는 변경 시 용량 점검, 주간 및 수동 실행 시 전체 추적 파일 백업을 수행합니다. 백업은 14일 설정입니다. 분기마다 별도 보관하고 복원 시 새 폴더에서 확인하세요.
