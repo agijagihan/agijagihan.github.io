@@ -99,11 +99,23 @@ const paragraphs=txt=>txt.trim().split(/\n+/).map(p=>'<p>'+esc(p.trim())+'</p>')
 const socials=$('footer .social-icons').cloneNode(true)
 const contactRows=all('#contact .contact-row')
 const intro=$('#contact p').innerHTML
+const globe=$('.globe'),languages=$('#languages')
+function toggleLanguages(open){
+ languages.hidden=!open
+ globe.setAttribute('aria-expanded',String(open))
+}
+globe.onclick=()=>toggleLanguages(languages.hidden)
+for(const event of ['click','focusin'])document.addEventListener(event,e=>{
+ if(!e.target.closest('.language-picker'))toggleLanguages(false)
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!languages.hidden){toggleLanguages(false);globe.focus()}
+})
 function updateText(){
  document.documentElement.lang=en?'en':'ko'
  all('.language button').forEach(b=>{
   b.setAttribute('aria-pressed',b.lang===document.documentElement.lang)
-  b.onclick=()=>{en=b.lang==='en';try{localStorage.setItem('lang',b.lang)}catch{} updateText();render()}
+  b.onclick=()=>{if(languages.contains(b)){toggleLanguages(false);globe.focus()}en=b.lang==='en';try{localStorage.setItem('lang',b.lang)}catch{} updateText();render()}
  })
  $('.english-intro').hidden=!en
  const [ph,bio,note]=en?d.english:d.bio
@@ -151,6 +163,7 @@ for(const b of all('.wingdy .zoom-trigger'))b.onclick=()=>{
 }
 zoom.onclick=e=>{if(e.target===zoom||e.target.closest('button'))zoom.close()}
 function render(){
+ toggleLanguages(false)
  clearInterval(timer);serial++
  if(dialog.open)dialog.close()
  if(zoom.open)zoom.close()

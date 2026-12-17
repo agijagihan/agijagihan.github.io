@@ -130,7 +130,15 @@ img{user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 .language button[aria-pressed=true]{font-weight:bold;color:#292929}
 .menu-links{display:flex;flex-wrap:wrap;justify-content:center;gap:inherit}
 nav{position:relative;align-items:center}
-nav .language{position:absolute;right:0}
+.language-picker{position:absolute;right:0;z-index:3}
+.globe{display:grid;place-items:center;width:44px;height:44px;background:transparent;border:0;color:inherit;cursor:pointer;border-radius:50%;transition:background .2s}
+.globe:hover,.globe[aria-expanded=true]{background:#f1efeb}
+#languages[hidden]{display:none}
+#languages{position:absolute;right:0;top:calc(100% + 5px);display:grid;min-width:135px;padding:4px;background:#fdfcfb;box-shadow:0 6px 24px #352d2114;letter-spacing:normal}
+#languages button{width:100%;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;white-space:nowrap;border-radius:6px}
+#languages button[aria-pressed=true]::after{content:"✓";font-size:13px}
+#languages button:hover,#languages button:focus-visible{background:#f1efeb;text-decoration:none}
+
 footer .language{margin-top:4px;border:0;background:transparent;font-size:12px;letter-spacing:.04em;color:#756f67}
 .language{display:inline-flex;align-items:center;border:1px solid #d6d3cd;border-radius:10px;background:#f5f4f1;color:#686661;font:14px/1 Arial,sans-serif;letter-spacing:normal}
 .language button{height:36px;min-width:36px;border-radius:9px}
@@ -148,18 +156,18 @@ footer .language{margin-top:4px;border:0;background:transparent;font-size:12px;l
  .menu-links{max-width:420px;column-gap:26px;margin:0}
 }
 @media(max-width:700px){
- nav{padding:12px 98px 12px 0;font-size:14px}
+ nav{padding:12px 70px 12px 0;font-size:14px}
  .menu-links{max-width:338px;gap:8px 14px}
  .language button{height:40px}
 }
 @media(max-width:420px){
- nav{padding-right:94px}
+ nav{padding-right:66px}
  .menu-links{column-gap:10px;letter-spacing:.015em}
 }
 @media(max-width:395px){
  .menu-links{font-size:13px;letter-spacing:normal}
 }
-@media(max-width:368px){
+@media(max-width:343px){
  .menu-links{display:grid;grid-template-columns:auto auto;gap:7px 10px;font-size:12px}
 }
 #entries{display:block;text-align:left;color:inherit}
