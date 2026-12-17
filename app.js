@@ -190,3 +190,28 @@ document.onkeydown=e=>{
 for(const type of ['contextmenu','dragstart'])document.addEventListener(type,e=>{if(e.target.closest('img,.stage,.tile,.view'))e.preventDefault()})
 updateText()
 render()
+
+// Check the published HTML on entry, return and while the page is visible.
+if(location.protocol==='https:' && location.hostname==='agijagihan.github.io'){
+ const current=document.querySelector('meta[name="release"]').content
+ let checking=false
+ async function checkRelease(){
+  if(checking||document.hidden||navigator.onLine===false)return
+  checking=true
+  try{
+   const response=await fetch('/?check='+Date.now(),{cache:'no-store'})
+   if(!response.ok)return
+   const next=(await response.text()).match(/<meta name="release" content="([0-9a-z]+)">/)?.[1]
+   if(!next||next<=current||document.hidden||document.querySelector('dialog[open]')||
+      Array.from(document.querySelectorAll('video')).some(v=>!v.paused))return
+   const url=new URL(location.href)
+   if(url.searchParams.get('v')===next)return
+   url.searchParams.set('v',next)
+   location.replace(url.href)
+  }catch{/* Keep the current page usable when offline. */}
+  finally{checking=false}
+ }
+ window.addEventListener('pageshow',checkRelease)
+ document.addEventListener('visibilitychange',checkRelease)
+ setInterval(checkRelease,60000)
+}

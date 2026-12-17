@@ -6,6 +6,10 @@
 
 중앙 로고 130px, 본문 최대 폭 1080px, Arial과 맑은 고딕을 사용합니다. 기본 본문은 15px, 페이지 제목은 26px, 메뉴는 16px입니다. 650px 이하에서는 제목 22px, 메뉴 14px로 바뀝니다. 메인 슬라이드와 회화·일러스트 사진 배치 및 확대는 기존 구성을 유지합니다. 상단 메뉴 오른쪽의 지구본을 누르면 한국어와 English가 펼쳐집니다. 하단 저작권 문구 아래의 KO·EN 글자로도 전환할 수 있습니다. 좁은 화면에서는 메뉴가 여러 줄로 정렬됩니다. 디자인이나 영상을 변경한 경우 아래 git add 예시에 더해 변경한 index.html, style.css, app.js, media 파일도 개별 지정합니다.
 
+## 최신 버전 표시
+
+배포할 때마다 site/index.html의 release 값과 style.css, content.js, app.js의 ?v= 값을 같은 최신 버전으로 올립니다. 예를 들어 20261217e 다음은 20261217f 또는 20261218a입니다. 날짜 8자리와 영문 소문자를 사용하고 항상 이전보다 큰 값으로 정합니다. index.html도 함께 커밋합니다. 배포 후 PC와 모바일 터치 화면을 각각 확인하고 https://agijagihan.github.io/?v=버전 형식으로 최신 링크를 제공합니다.
+
 ## 매번 작업하는 순서
 
 1. PC의 site 폴더에서 PowerShell을 엽니다. 아래 명령으로 변경 사항과 새 버전을 확인합니다. 이미 수정한 파일이 있다면 먼저 백업하세요.
@@ -21,7 +25,7 @@ git pull --ff-only
 
 ~~~powershell
 git status --short
-git add -- content.js art
+git add -- index.html content.js art
 git diff --cached --stat
 git commit -m "2027 Q1 작품과 전시 이력 갱신"
 git push origin main
