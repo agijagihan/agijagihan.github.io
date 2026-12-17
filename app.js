@@ -99,7 +99,7 @@ const contactRows=all('#contact .contact-row')
 const intro=$('#contact p').innerHTML
 function updateText(){
  document.documentElement.lang=en?'en':'ko'
- all('.preview button').forEach(b=>{
+ all('.language button').forEach(b=>{
   b.setAttribute('aria-pressed',b.lang===document.documentElement.lang)
   b.onclick=()=>{en=b.lang==='en';localStorage.setItem('lang',b.lang);updateText();render()}
  })
