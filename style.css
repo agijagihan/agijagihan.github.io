@@ -156,19 +156,23 @@ footer .language{margin-top:4px;border:0;background:transparent;font-size:12px;l
  .menu-links{max-width:420px;column-gap:26px;margin:0}
 }
 @media(max-width:700px){
- nav{padding:12px 70px 12px 0;font-size:14px}
- .menu-links{max-width:338px;gap:8px 14px}
+ header{position:relative}
+ nav{position:static;padding:12px 0;font-size:14px}
+ .language-picker{top:7px;right:calc(50% - 50vw + 7px)}
+ .globe svg{width:20px;height:20px}
+ #languages{right:8px}
+ .menu-links{max-width:310px;gap:8px 14px}
  .language button{height:40px}
 }
 @media(max-width:420px){
- nav{padding-right:66px}
+
  .menu-links{column-gap:10px;letter-spacing:.015em}
 }
 @media(max-width:395px){
  .menu-links{font-size:13px;letter-spacing:normal}
 }
 @media(max-width:343px){
- .menu-links{display:grid;grid-template-columns:auto auto;gap:7px 10px;font-size:12px}
+ .menu-links{column-gap:9px}
 }
 #entries{display:block;text-align:left;color:inherit}
 #entries summary{cursor:pointer;padding:8px 0}
