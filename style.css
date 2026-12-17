@@ -29,7 +29,7 @@ hr{border:0;border-top:1px solid #d9d7d3;margin:30px 0}
 .contact-row{border-top:1px solid #ddd;padding:18px 0}
 .contact-row strong{display:block}
 footer{text-align:center;border-top:1px solid #d9d7d3;padding:20px 0 30px;font-size:12px}
-footer small{display:block;color:#555;font-size:14px;line-height:1.6;margin-top:10px;text-wrap:balance}
+footer small{display:block;color:#555;font-size:11px;line-height:1.6;margin-top:4px;text-wrap:balance}
 
 @media(max-width:650px){header,main,footer{width:calc(100% - 36px)}
 header{padding-top:25px}
@@ -59,7 +59,7 @@ h1{font-size:22px}
 #contact .social-icons{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:0}
 #contact .social-icons a,.shop-link{gap:12px;width:fit-content}
 .shop-link{margin-top:8px}
-footer .social-icons{justify-content:center;gap:10px}
+footer .social-icons{justify-content:center;gap:12px}
 footer .social-icons a{justify-content:center;width:44px;height:44px}
 footer .social-icons svg,footer .social-icons img{width:24px;height:24px}
 dialog#imageZoom{border:0;padding:40px 12px 12px;background:#fff;max-width:96vw;max-height:95vh;overflow:auto}
@@ -130,7 +130,9 @@ img{user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 .language button[aria-pressed=true]{font-weight:bold;color:#292929}
 .menu-links{display:flex;flex-wrap:wrap;justify-content:center;gap:inherit}
 nav{position:relative;align-items:center}
-.language{position:absolute;right:0;display:inline-flex;align-items:center;border:1px solid #d6d3cd;border-radius:10px;background:#f5f4f1;color:#686661;font:14px/1 Arial,sans-serif;letter-spacing:normal}
+nav .language{position:absolute;right:0}
+footer .language{margin-top:15px}
+.language{display:inline-flex;align-items:center;border:1px solid #d6d3cd;border-radius:10px;background:#f5f4f1;color:#686661;font:14px/1 Arial,sans-serif;letter-spacing:normal}
 .language button{height:36px;min-width:36px;border-radius:9px}
 .language button:first-child{padding:0 3px 0 12px}
 .language button:last-child{padding:0 12px 0 3px}

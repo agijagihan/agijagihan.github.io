@@ -1,5 +1,7 @@
 const d=window.portfolio,$=s=>document.querySelector(s),dialog=$('dialog[aria-label]')
-let en=localStorage.getItem('lang')==='en',page,items=[],pos=0,year='',series='',slide=0,paused=true,timer,serial=0
+let en=false
+try{en=localStorage.getItem('lang')==='en'}catch{}
+let page,items=[],pos=0,year='',series='',slide=0,paused=true,timer,serial=0
 const t=(ko,eng)=>en?eng:ko
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const icons={
@@ -101,7 +103,7 @@ function updateText(){
  document.documentElement.lang=en?'en':'ko'
  all('.language button').forEach(b=>{
   b.setAttribute('aria-pressed',b.lang===document.documentElement.lang)
-  b.onclick=()=>{en=b.lang==='en';localStorage.setItem('lang',b.lang);updateText();render()}
+  b.onclick=()=>{en=b.lang==='en';try{localStorage.setItem('lang',b.lang)}catch{} updateText();render()}
  })
  $('.english-intro').hidden=!en
  const [ph,bio,note]=en?d.english:d.bio
