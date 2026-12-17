@@ -29,7 +29,7 @@ hr{border:0;border-top:1px solid #d9d7d3;margin:30px 0}
 .contact-row{border-top:1px solid #ddd;padding:18px 0}
 .contact-row strong{display:block}
 footer{text-align:center;border-top:1px solid #d9d7d3;padding:20px 0 30px;font-size:12px}
-footer small{display:block;color:#555;font-size:11px;line-height:1.6;margin-top:4px;text-wrap:balance}
+footer small{display:block;color:#555;font-size:11px;line-height:1.6;width:min(100%,246px);margin:4px auto 0;text-align-last:justify;position:relative;left:.75px}
 
 @media(max-width:650px){header,main,footer{width:calc(100% - 36px)}
 header{padding-top:25px}
@@ -131,7 +131,7 @@ img{user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 .menu-links{display:flex;flex-wrap:wrap;justify-content:center;gap:inherit}
 nav{position:relative;align-items:center}
 nav .language{position:absolute;right:0}
-footer .language{margin-top:15px}
+footer .language{margin-top:4px;border:0;background:transparent;font-size:12px;letter-spacing:.04em;color:#756f67}
 .language{display:inline-flex;align-items:center;border:1px solid #d6d3cd;border-radius:10px;background:#f5f4f1;color:#686661;font:14px/1 Arial,sans-serif;letter-spacing:normal}
 .language button{height:36px;min-width:36px;border-radius:9px}
 .language button:first-child{padding:0 3px 0 12px}
