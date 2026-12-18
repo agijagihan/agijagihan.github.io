@@ -1,2 +1,15 @@
 .DS_Store
 .local-backup/
+
+# Only publish web derivatives in art
+/art/*
+!/art/*.webp
+!/art/share.jpg
+/originals/
+/resource/
+*.psd
+*.tif
+*.tiff
+*.raw
+*.heic
+*.xlsx

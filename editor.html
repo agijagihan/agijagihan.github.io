@@ -53,7 +53,7 @@ async function capacity(){
  }
  return bytes
  }
- let mb=((await sum(root))+[...pending.values()].reduce((s,b)=>s+b.size,0))/1048576
+ let mb=((await sum(root))+[...pending.values()].reduce((s,b)=>s+b.size,0))/1000000
  $('#size').textContent=mb.toFixed(1)+' MB'+(mb>=750?' ⚠ 용량 점검 필요':'')
  if(mb>=750)alert('750 MB 이상입니다. 영상과 이미지 용량을 점검하세요.')
 }
@@ -75,35 +75,71 @@ function draw(){
  btn.onclick=()=>{let name=prompt('서비스 이름');if(name&&!(name in data.links)){data.links[name]='';mark();draw()}}
  main.append(btn);return
  }
+ let limit=24, matches=0
+ function showRows(){
+ matches=0;main.replaceChildren()
  list.forEach((w,i)=>{
  if(!Object.values(w).join(' ').toLowerCase().includes($('#query').value.toLowerCase()))return
  if(w.id&&$('#filter').value&&!!w.sold!==($('#filter').value==='sold'))return
+ if(++matches>limit)return
  let box=document.createElement('article'),left=document.createElement('div'),right=document.createElement('div')
  box.append(left,right);main.append(box)
  if(w.id){
  let sold=document.createElement('input');sold.type='checkbox';sold.style.width='auto';sold.checked=!!w.sold
  sold.onchange=()=>{w.sold=sold.checked;mark()}
  left.append(sold,' 판매완료',document.createElement('br'))
- let photo=new Image();photo.loading='lazy';photo.src=pending.has('t'+w.id+'.webp')?URL.createObjectURL(pending.get('t'+w.id+'.webp')):'art/t'+w.id+'.webp'
+ let photo=new Image();photo.onload=()=>{if(photo.src.startsWith('blob:'))URL.revokeObjectURL(photo.src)};photo.loading='lazy';photo.src=pending.has('t'+w.id+'.webp')?URL.createObjectURL(pending.get('t'+w.id+'.webp')):'art/t'+w.id+'.webp'
  left.append(photo,'번호 '+w.id,document.createElement('br'))
  for(let [k,title] of Object.entries({title:'작품명',year:'제작 연도',size:'크기',medium:'재료',series:'연작'}))field(right,title,w,k)
+ field(right,'작품 설명 (선택)',w,'description',true)
  }else if(key==='cv'){
  field(right,'분류',w,'head');field(right,'한 줄에 한 건씩 날짜 | 이력',w,'rows',true)
  }else{
  field(right,'날짜',w,'date');field(right,'구분 (전시, 작업 기록, 생각, 공지 등)',w,'type');field(right,'제목',w,'title');field(right,'본문',w,'body',true)
  }
  let btn=document.createElement('button');btn.textContent='목록에서 빼기'
- btn.onclick=()=>{if(confirm('목록에서 제외할까요? 이미지 파일은 남습니다.')){list.splice(i,1);if(w.id)data.featured=data.featured.filter(id=>id!==w.id);mark();draw()}}
+ btn.onclick=()=>{if(confirm('목록에서 제외할까요? 이미지 파일은 남습니다.')){list.splice(i,1);if(w.id)for(const p of ['','t'])pending.delete(p+w.id+'.webp');if(w.id)data.featured=data.featured.filter(id=>id!==w.id);mark();draw()}}
  left.append(btn)
  })
- $('#count').textContent=main.children.length+' / '+list.length
+ $('#count').textContent=main.children.length+' / '+matches
+ if(matches>limit){
+  const more=document.createElement('button')
+  more.textContent='다음 24개 더 보기'
+  more.onclick=()=>{limit+=24;showRows()}
+  main.append(more)
+ }
+ }
+ showRows()
 }
 mode.onchange=resetSearch
+// Reuse a small static WebP only if there is no EXIF, XMP or animation. Keep the embedded color profile.
+async function reusableWebp(file){
+ if(file.type!=='image/webp')return false
+ const bytes=await file.arrayBuffer(),view=new DataView(bytes)
+ const tag=i=>String.fromCharCode(...new Uint8Array(bytes,i,4))
+ if(bytes.byteLength<20||tag(0)!=='RIFF'||tag(8)!=='WEBP'||view.getUint32(4,true)+8!==bytes.byteLength)return false
+ let offset=12,images=0
+ while(offset+8<=bytes.byteLength){
+  const type=tag(offset),length=view.getUint32(offset+4,true)
+  if(!['VP8X','ICCP','ALPH','VP8 ','VP8L'].includes(type))return false
+  if(type==='VP8 '||type==='VP8L')images++
+  offset+=8+length+(length%2)
+ }
+ return images===1&&offset===bytes.byteLength
+}
+async function artworkFiles(file,img){
+ const edge=Math.max(img.width,img.height)
+ const full=edge<=1200&&await reusableWebp(file)?file.slice(0,file.size,'image/webp'):await webp(img,1200,.90)
+ const thumb=edge<=640?full:await webp(img,640,.82)
+ return {full,thumb}
+}
 async function webp(img,width,quality){
  let c=document.createElement('canvas'),scale=Math.min(1,width/Math.max(img.width,img.height))
- c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale)
- c.getContext('2d').drawImage(img,0,0,c.width,c.height)
- return new Promise((ok,fail)=>c.toBlob(blob=>blob?ok(blob):fail(Error('이미지 변환 실패')),'image/webp',quality))
+ c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale))
+ const ctx=c.getContext('2d',{colorSpace:'srgb'})
+ ctx.imageSmoothingQuality='high'
+ ctx.drawImage(img,0,0,c.width,c.height)
+ return new Promise((ok,fail)=>c.toBlob(blob=>blob?.type==='image/webp'?ok(blob):fail(Error('이미지 변환 실패')),'image/webp',quality))
 }
 $('#add').onclick=()=>{
  let k=mode.value
@@ -113,8 +149,18 @@ $('#add').onclick=()=>{
  try{
  $('#save').disabled=true
  const img=await createImageBitmap(file.files[0]),id=Date.now()
- pending.set(id+'.webp',await webp(img,2400,.92));pending.set('t'+id+'.webp',await webp(img,640,.85))
- pending.set('m'+id+'.webp',await webp(img,1200,.90));img.close();data[k].unshift({id,mobile:true,title:'',year:'',size:'',medium:'',series:''});mark();resetSearch()
+ const preview=document.createElement('dialog')
+ const photo=new Image(),url=URL.createObjectURL(file.files[0])
+ photo.src=url;photo.alt='등록할 작품';photo.style.cssText='width:auto;max-width:80vw;max-height:65vh;display:block;margin:auto'
+ preview.innerHTML='<p>작품 가장자리와 배경, 수평, 색감과 비율을 확인하세요. 최초 원본을 선택하세요. 감상용은 긴 변 최대 1200px로 저장하며 작은 사진은 확대하지 않습니다.</p><form method="dialog"><button value="cancel">취소</button> <button value="ok">검수 완료 · 추가</button></form>'
+ preview.prepend(photo);document.body.append(preview)
+ try{
+ await new Promise(resolve=>{preview.onclose=resolve;preview.showModal()})
+ if(preview.returnValue!=='ok')return
+ const {full,thumb}=await artworkFiles(file.files[0],img)
+ pending.set(id+'.webp',full);pending.set('t'+id+'.webp',thumb)
+ data[k].unshift({id,title:'',year:'',size:'',medium:'',series:''});mark();resetSearch()
+ }finally{preview.remove();URL.revokeObjectURL(url);img.close()}
  }catch(e){alert(e.message)}finally{$('#save').disabled=false}
  }
  file.click()
@@ -132,7 +178,9 @@ $('#save').onclick=async()=>{
  else if(!/^https:\/\//i.test(v))throw Error('https 주소를 확인하세요. '+k)
  }
  if(copy.featured.some(id=>!copy.painting.some(w=>w.id===id)))throw Error('대표작 번호를 확인하세요.')
- if(copy.painting.some(w=>w.year&&!/^\d{4}$/.test(w.year)))throw Error('연도는 네 자리 숫자 또는 빈칸으로 입력하세요.')
+ const works=[...copy.painting,...copy.character]
+ if(!copy.featured.length||new Set(works.map(w=>w.id)).size!==works.length)throw Error('대표작과 중복 번호를 확인하세요.')
+ if(works.some(w=>w.year&&!/^\d{4}$/.test(w.year)))throw Error('연도는 네 자리 숫자 또는 빈칸으로 입력하세요.')
  const text='window.portfolio = '+JSON.stringify(copy,null,2)
  await capacity()
  const backup=await root.getDirectoryHandle('.local-backup',{create:true})

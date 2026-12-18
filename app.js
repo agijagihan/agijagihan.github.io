@@ -6,34 +6,61 @@ const t=(ko,eng)=>en?eng:ko
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const icons={
 play:'<path d="M6 3L20 12 6 21Z"/>',pause:'<path d="M8 3V21M16 3V21"/>',
-zoom:'<circle cx="10" cy="10" r="7"/><path d="M15 15l7 7M6 10h8M10 6v8"/>',
 close:'<path d="M3 3L21 21M3 21L21 3"/>',
 star:'<path d="M12 0Q13 11 22 12Q13 13 12 24Q11 13 2 12Q11 11 12 0M20 1Q20 5 24 5Q20 5 20 9Q20 5 16 5Q20 5 20 1"/>'
 }
 const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24">${icons[k]||'<path d="M3 21L20 4M5 4H20V19"/>'}</svg>`
 const arrow=dir=>`<button class="${dir}" aria-label="${dir==='prev'?t('이전 작품','Previous'):t('다음 작품','Next')}"><svg viewBox="0 0 38 22"><path d="${dir==='prev'?'M37 11H1L11 2M1 11L11 20':'M1 11H37L27 2M37 11L27 20'}"/></svg></button>`
-const sold=w=>w.sold?'<span class="sold">'+t('판매완료','SOLD')+'</span>':''
+const sold=w=>w.sold?'<span class="sold">SOLD</span>':'<span class="sold sold-empty" aria-hidden="true">SOLD</span>'
+const soldDot=w=>w.sold?'<span class="sold-dot" role="img" aria-label="'+t('판매완료','Sold')+'"></span>':''
 const asset=(w,p='')=> (d.artBase||'art/')+p+w.id+'.webp'
-const img=(w,thumb=false)=>`<img draggable="false" ${thumb?'loading="lazy"':''} src="${esc(asset(w,thumb?'t':''))}" alt="${esc(w.title||t('작품','Artwork'))}">`
-const meta=w=>[w.year,w.size,w.medium].filter(Boolean).map(esc).join(' · ')+sold(w)
+const detail=w=>asset(w)
+const img=(w,thumb=false)=>`<img draggable="false" ${thumb?'loading="lazy"':''} src="${esc(thumb?asset(w,'t'):detail(w))}" alt="${esc(w.title||t('작품','Artwork'))}">`
+const meta=w=>{
+ const medium=page==='character'&&w.medium==='Colored Pencil'?'':w.medium
+ const size=page==='character'?'':w.size
+ return [w.year,size,medium].filter(Boolean).map(esc).join(' · ')
+}
 const num=i=>String(i).padStart(2,'0')
 function swipe(el,move){
  let x,y
  el.ontouchstart=e=>{x=e.touches.length===1?e.touches[0].clientX:null;y=e.touches[0].clientY}
  el.ontouchmove=e=>{if(e.touches.length>1)x=null}
  el.ontouchend=e=>{const a=e.changedTouches[0],dx=a.clientX-x
- if(x!==null&&!el.classList.contains('zoom')&&Math.abs(dx)>Math.max(45,Math.abs(a.clientY-y)*1.5))move(dx<0?1:-1)}
+ if(x!==null&&Math.abs(dx)>Math.max(45,Math.abs(a.clientY-y)*1.5))move(dx<0?1:-1)}
+}
+function artworkURL(work){
+ const address=new URL(location.href)
+ address.search=''
+ const section=page==='character'?'character':'painting'
+ address.hash=section+'/work/'+work.id
+ return address.href
+}
+async function copyArtworkLink(work,button){
+ const address=artworkURL(work)
+ const status=button.nextElementSibling
+ clearTimeout(status.dismissTimer)
+ try{
+  await navigator.clipboard.writeText(address)
+  status.textContent=t('이제 카톡이나 메시지에 붙여넣을 수 있어요.','Link copied. Paste it into a message to share.')
+  status.dismissTimer=setTimeout(()=>{status.textContent=''},6500)
+ }catch{
+  const field=document.createElement('input')
+  field.type='text';field.readOnly=true;field.value=address
+  const label=t('아래 주소를 선택해 복사하세요.','Copy the selected address.')
+  field.setAttribute("aria-label",label)
+  field.onkeydown=e=>{if(e.key.startsWith('Arrow'))e.stopPropagation()}
+  status.replaceChildren(label,field)
+  field.focus();field.select()
+ }
 }
 function view(i){
  pos=(i+items.length)%items.length
  let w=items[pos]
  if(!dialog.open)dialog.showModal()
- $('.viewer').innerHTML=`<div class="tools">${num(pos+1)} / ${num(items.length)}<button class="plus" aria-label="Zoom">${icon('zoom')}</button><button class="close" aria-label="Close">${icon('close')}</button></div><div class="view">${img(w)}</div><div class="bar">${arrow('prev')}<div>${esc(w.title)}<small class="note">${meta(w)}</small></div>${arrow('next')}</div>`
+ $('.viewer').innerHTML=`<div class="tools">${num(pos+1)} / ${num(items.length)}<span class="share-controls"><button type="button" class="share-work" aria-live="polite">${t('작품 링크 복사','Copy artwork link')}</button><span class="share-status" role="status"></span></span><button class="close" aria-label="Close">${icon('close')}</button></div><div class="view">${img(w)}</div><div class="bar">${arrow('prev')}<div>${esc(w.title)}<small class="note">${meta(w)}</small>${sold(w)}${w.description?`<small class="work-description">${esc(w.description)}</small>`:''}</div>${arrow('next')}</div>`
+ $('.share-work').onclick=e=>copyArtworkLink(w,e.currentTarget)
  const area=$('.view')
- $('.plus').onclick=area.onclick=e=>{
- let box=area.getBoundingClientRect(),x=e.currentTarget===area?e.offsetX/box.width:.5,y=e.currentTarget===area?e.offsetY/box.height:.5
- if(area.classList.toggle('zoom'))area.scrollTo(x*area.scrollWidth-box.width/2,y*area.scrollHeight-box.height/2)
- }
  $('.close').onclick=()=>dialog.close()
  $('.close').focus()
  $('.viewer .prev').onclick=()=>view(pos-1)
@@ -53,14 +80,14 @@ function change(n){
  let stage=$('.stage'),token=++serial
  slide=(slide+n+items.length)%items.length
  let w=items[slide],el=new Image()
- el.src=w.mobile&&matchMedia('(max-width:700px)').matches?asset(w,'m'):asset(w);el.alt=w.title
+ el.src=detail(w);el.alt=w.title
  const show=()=>{
  if(token!==serial||!stage.isConnected)return
  stage.classList.toggle('reverse',n<0)
  while(stage.children.length>1)stage.firstChild.remove()
  el.className=stage.childElementCount?(n<0?'backward':'forward'):'first'
  stage.append(el)
- $('.caption').innerHTML=esc(w.title)+'<small>'+esc(w.year)+'</small>'+sold(w)
+ $('.caption').innerHTML='<span>'+soldDot(w)+esc(w.title)+'</span><small>'+esc(w.year)+'</small>'
  $('.current').textContent=num(slide+1)
  $('.track i').style.width=100*(slide+1)/items.length+'%'
  play()
@@ -111,7 +138,7 @@ function gallery(){
  let offset=0
  function batch(){
  const start=offset
- grid.insertAdjacentHTML('beforeend',items.slice(start,start+12).map((w,j)=>`<button class="tile" data-i="${start+j}"><span class="photo">${img(w,true)}</span><div class="art-name">${esc(w.title)}</div><div class="art-detail">${meta(w)}</div></button>`).join('')||t('해당 작품이 없습니다.','No works found.'))
+ grid.insertAdjacentHTML('beforeend',items.slice(start,start+12).map((w,j)=>`<button class="tile" data-i="${start+j}"><span class="photo">${img(w,true)}</span><div class="art-name">${soldDot(w)}${esc(w.title)}</div>${paint?'':'<div class="art-detail">'+meta(w)+'</div>'}</button>`).join('')||t('해당 작품이 없습니다.','No works found.'))
  offset=Math.min(start+12,items.length)
  if(offset===items.length)more.remove()
  else more.textContent=t('더 보기','View more')+'  ·  '+offset+' / '+items.length
@@ -124,8 +151,9 @@ function gallery(){
 const all=s=>Array.from(document.querySelectorAll(s))
 const paragraphs=txt=>txt.trim().split(/\n+/).map(p=>'<p>'+esc(p.trim())+'</p>').join('')
 const socials=$('footer .social-icons').cloneNode(true)
-const contactRows=all('#contact .contact-row')
-const intro=$('#contact p').innerHTML
+const contactArea=$('#contact')
+const message=contactArea.querySelector('.contact-message-text')||contactArea.querySelector('p')
+const intro=message?.textContent||''
 const globe=$('.globe'),languages=$('#languages')
 function toggleLanguages(open){
  languages.hidden=!open
@@ -163,7 +191,11 @@ function updateText(){
  const lineBreaks=d.artistLineBreaks?.[en?'english':'bio']
  const artistText=(index,text,legacy)=>lineBreaks?.[index]?
   '<div class="artist-plain-text">'+esc(text)+'</div>':legacy(text)
+ if(lineBreaks?.[0]){
+  $('#philosophy').innerHTML='<div class="artist-plain-text">'+ph.split(/\n{2,}/).map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>'
+ }else{
  $('#philosophy').innerHTML=artistText(0,ph,text=>esc(text.trim().replace(/\s*\n\s*/g,' ')))
+ }
  $('#biography').innerHTML=artistText(1,bio,paragraphs)
  $('#note').innerHTML=artistText(2,note,paragraphs)
  const history=d.noteHistory||[]
@@ -179,44 +211,64 @@ function updateText(){
  const records=[...(posts||[]),...d.story]
 
  $('#entries').innerHTML=records.filter(w=>w.type!=='방명록').map(s=>'<details><summary><time>'+esc(s.date)+'</time>'+esc(s.type)+' · '+esc(s.title)+'</summary><p>'+esc(s.body)+'</p>'+(s.photos||[]).filter(p=>/^media\/stories\/[a-z0-9-]+\.(webp|jpg)$/.test(p)).map(p=>'<img loading="lazy" draggable="false" alt="'+esc(s.title)+'" src="'+p+'">').join('')+'</details>').join('')
- $('#contact p').textContent=t(intro,'For exhibitions, artwork inquiries and collaborations, please get in touch below.')
-
- const [mail,phone,links,shop]=contactRows
- for(const [row,value,url] of [[mail,d.email,'mailto:'+d.email],[phone,d.phone,'tel:'+d.phone.replace(/[^\d+]/g,'')],[shop,t('마플샵','Marpple Shop'),d.links.Shop]]){
-  row.hidden=!url||!value
-  row.querySelector(row===shop?'a span':'a').textContent=value
-  row.querySelector('a').href=url||''
+ if(message)message.textContent=t(intro,'For exhibitions, artwork purchases, collaborations, and commissions, please contact me by Instagram DM, email, or phone.')
+ const mail=contactArea.querySelector('.contact-email,a[href^="mailto:"]')
+ const phone=contactArea.querySelector('.contact-phone,a[href^="tel:"]')
+ for(const [link,value,url] of [[mail,d.email,'mailto:'+d.email],[phone,d.phone,'tel:'+d.phone.replace(/[^\d+]/g,'')]]){
+  if(!link)continue
+  link.hidden=!value;link.href=url
+  const address=link.querySelector('.contact-email-address')
+  if(address){
+   address.textContent=value
+   const envelope=socials.querySelector('a[title="E-mail"] svg')?.cloneNode(true)
+   if(envelope)link.querySelector('.contact-mail-icon').replaceChildren(envelope)
+  }else link.textContent=value
  }
- const labels={Instagram:'인스타그램',TikTok:'틱톡',Facebook:'페이스북',Brunch:'브런치',YouTube:'유튜브','E-mail':'메일'}
- for(const bar of all('.social-icons')){
-  bar.replaceChildren()
-  for(const [name,url] of Object.entries({...d.links,'E-mail':'mailto:'+d.email})){
-   if(name==='Shop'||!url)continue
-   let a=Array.from(socials.children).find(el=>el.title===name)?.cloneNode(true)
-   if(!a){a=document.createElement('a');a.textContent='↗';a.title=name;a.ariaLabel=name}
-   if(links.contains(bar)){
-    const label=document.createElement('span')
-    label.textContent=t(labels[name]||name,name)
-    a.removeAttribute('aria-label')
-    a.append(label)
-   }
-   a.href=url;bar.append(a)
+ const {Shop,...socialLinks}=d.links
+ const footer=$('footer .social-icons')
+ footer.replaceChildren()
+ for(const [name,url] of Object.entries({...socialLinks,'E-mail':d.email?'mailto:'+d.email:''})){
+  if(!url)continue
+  const anchor=Array.from(socials.children).find(el=>el.title===name)?.cloneNode(true)||document.createElement('a')
+  anchor.href=url;anchor.title=name
+  if(!anchor.childElementCount)anchor.textContent=name
+  footer.append(anchor)
+ }
+ const channels=contactArea.querySelector('.contact-channel-links')
+ if(channels){
+  const labels={Instagram:'인스타그램',TikTok:'틱톡',YouTube:'유튜브',Brunch:'브런치',Facebook:'페이스북'}
+  const order=[...new Set([...Object.keys(labels),...Object.keys(socialLinks)])]
+  channels.replaceChildren()
+  channels.setAttribute('aria-label',t('온라인 채널','Online channels'))
+  for(const name of order){
+   const url=socialLinks[name]
+   if(!url)continue
+   const anchor=document.createElement('a')
+   anchor.href=url;anchor.textContent=t(labels[name]||name,name)
+   channels.append(anchor)
   }
+  if(Shop){
+   const anchor=document.createElement('a')
+   anchor.className='contact-shop-link';anchor.href=Shop
+   anchor.textContent=t('마플샵','Marpple Shop');channels.append(anchor)
+  }
+  channels.hidden=!channels.childElementCount
  }
+ const qr=contactArea.querySelector('.contact-qr')
+ if(qr){
+  qr.hidden=qr.dataset.qrUrl!==socialLinks.Instagram
+  qr.querySelector('a').setAttribute('aria-label',t('인스타그램 열기','Open Instagram'))
+  qr.querySelector('figcaption').textContent=t('인스타그램 QR','Instagram QR')
+ }
+
 }
-const zoom=$('#imageZoom')
-for(const b of all('.wingdy .zoom-trigger'))b.onclick=()=>{
- const photo=b.querySelector('img'),target=zoom.querySelector('img')
- target.src=photo.src;target.alt=photo.alt;zoom.showModal()
-}
-zoom.onclick=e=>{if(e.target===zoom||e.target.closest('button'))zoom.close()}
 function render(){
  toggleLanguages(false)
  clearInterval(timer);serial++
  if(dialog.open)dialog.close()
- if(zoom.open)zoom.close()
+
  const previousPage=page
- let [key,anchor]=location.hash.slice(1).split('/')
+ let [key,anchor,workId]=location.hash.slice(1).split('/')
  if(key==='statement'||key==='cv'){
   anchor=key==='cv'||anchor==='cv'?'cv':'statement'
   key='artist'
@@ -234,10 +286,14 @@ function render(){
   s.hidden=s.id!==page
   for(const v of s.querySelectorAll('video')){if(s.hidden)v.pause();else if(!v.hasAttribute('src')){
    if(!v.previousElementSibling){
-    const b=document.createElement('button');b.className='watch';v.before(b);v.hidden=true
+    const b=document.createElement('button'),image=document.createElement('img'),play=document.createElement('span')
+    b.className='watch';b.type='button'
+    image.loading='lazy';image.src=v.dataset.poster;image.alt='';image.draggable=false
+    play.textContent='▶';play.setAttribute('aria-hidden','true')
+    b.append(image,play);v.before(b);v.hidden=true
     b.onclick=()=>{v.src=v.dataset.src;v.hidden=false;b.remove();v.play().catch(()=>{})}
    }
-   v.previousElementSibling.textContent='▷  '+t('영상 재생','Play video')
+   v.previousElementSibling.setAttribute('aria-label',t('영상 재생','Play video')+' · '+v.parentElement.querySelector('figcaption').textContent)
   }}
  }
  for(const a of all('header nav a'))a.classList.toggle('active',a.hash==='#'+page)
@@ -246,10 +302,14 @@ function render(){
  if(page==='painting'||page==='character'){year=series='';gallery()}
  if(page!=='artist'||previousPage!=='artist')window.scrollTo(0,0)
  if(page==='character'&&anchor==='works')document.getElementById(anchor)?.scrollIntoView()
+ if((page==='painting'||page==='character')&&anchor==='work'){
+  const artwork=items.findIndex(item=>String(item.id)===workId)
+  if(artwork>=0)view(artwork)
+ }
 }
 window.onhashchange=render
 document.onkeydown=e=>{
- if(e.target.closest('video')||zoom.open)return
+ if(e.target.closest('video'))return
  const dir=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0
  if(dir&&dialog.open)view(pos+dir)
  else if(dir&&page==='home'&&items.length)change(dir)
