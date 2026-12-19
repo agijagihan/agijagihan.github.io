@@ -1,15 +1,28 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<title>STORY · 작가 작업실</title>
+<title>NEWS · 작가 작업실</title>
 <style>
 *{box-sizing:border-box}body{margin:5vh auto;padding:0 18px;max-width:780px;background:#fdfcf9;color:#302f2d;font:15px/1.75 "Malgun Gothic",sans-serif}header,.row,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.row{border-bottom:1px solid #dedbd4;padding:16px 0}h1{font:30px Georgia;letter-spacing:.12em;margin:0 auto 0 0}small,time,#message{color:#766957}button,.attach,select,input,textarea{font:inherit;color:inherit;background:transparent;border:1px solid #d4d1ca;border-radius:8px;padding:7px 14px;min-height:40px}button,.attach{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;font-size:14px;border-radius:22px;transition:background .2s}button:hover,.attach:hover{background:#ece8e0}.primary{background:#302f2d;color:white;border:0;padding-inline:20px}.primary:hover{background:#554d42}input,textarea{display:block;width:100%;margin:14px 0;background:white;font-size:16px}textarea{min-height:32vh;resize:vertical}#title{font-size:21px;border:0;border-bottom:1px solid #ddd;border-radius:0;background:none}.row div{flex:1;overflow-wrap:anywhere}.row button{border:0;padding:8px;min-width:40px}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}article{white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%;display:block;margin:18px auto}#thumbs img{max-height:112px;margin:0}.actions{margin-top:18px}.actions>:last-child{margin-left:auto}button:disabled{opacity:.5}[hidden]{display:none!important}@media(max-width:650px){button,.attach,.row button,select{min-height:44px;min-width:44px;padding-inline:12px}h1{font-size:23px}}
-article,summary{overflow-wrap:anywhere}summary{cursor:pointer}#notes article{margin-top:18px}#notes>button{margin:16px 0}</style>
-<header><h1 class="page-heading">STORY</h1><button hidden id="logout">로그아웃</button><button hidden class="primary" id="add">＋ 글쓰기</button></header>
+article,summary{overflow-wrap:anywhere}summary{cursor:pointer}#notes article{margin-top:18px}#notes>button{margin:16px 0}
+#review .preview-notice,#review .preview-artist{margin:24px auto;max-width:620px;text-align:center}
+#review .preview-notice{padding:18px 0;border-top:1px solid #dedbd4;border-bottom:1px solid #dedbd4}
+#review .preview-notice h2,#review .preview-artist h2{font-size:19px;font-weight:500;line-height:1.5;margin:8px 0 12px}
+#review .preview-notice p,#review .preview-artist p{white-space:pre-line;line-height:1.8}
+#review .preview-artist{width:min(100%,320px)}
+#review .preview-image{width:100%;aspect-ratio:1.5/1;overflow:hidden}
+#review .preview-image img{width:100%;height:100%;object-fit:cover;margin:0}
+#review article.preview-notice>a,#review article.preview-artist>a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:3px 14px;margin-top:10px;border:1px solid #ccc7bf;border-radius:999px}
+@media(max-width:650px){#review .preview-notice,#review .preview-artist{margin:18px auto}}</style>
+<header><h1 class="page-heading">NEWS</h1><button hidden id="logout">로그아웃</button><button hidden class="primary" id="add">＋ 글쓰기</button></header>
 <p role="status" id="message"></p>
 <div id="login">작가 전용 · GitHub 인증<input type="password" autocomplete="off" id="key" aria-label="GitHub 토큰" placeholder="이 저장소 전용 토큰"><button id="enter" class="primary">로그인</button></div>
 <section hidden id="list"></section>
-<section hidden id="edit"><select id="type" aria-label="분류"><option>공지</option><option>작업 노트</option><option>일상</option></select>
-<input id="title" placeholder="제목" maxlength="150" aria-label="제목"><textarea id="body" placeholder="오늘의 이야기를 남겨보세요." aria-label="본문"></textarea>
-<label class="attach"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></svg>사진 첨부<input hidden id="files" type="file" accept="image/*" multiple></label>
+<section hidden id="edit"><label>게시물 영역 <select id="section" aria-label="게시물 영역"><option value="exhibition">전시소식</option><option value="other">기타사항</option><option value="notice">공지사항</option></select></label>
+<label id="formatBox">게시물 형태 <select id="format" aria-label="게시물 형태"><option value="image">이미지형</option><option value="text">텍스트형</option></select></label>
+<label>등록 날짜 <input id="date" type="text" inputmode="text" placeholder="예: 2026.12.19" aria-label="등록 날짜"></label>
+<label id="typeBox">분류 <select id="type" aria-label="분류"><option>전시</option><option>개인전</option><option>단체전</option><option>미술관 초대전</option><option>수상·작가 선정</option><option>기업·기관 협업</option><option>아트북·출판</option><option>언론·인터뷰</option><option>기타 소식</option></select></label>
+<label id="pinBox"><input id="pinned" type="checkbox"> 중요 공지 상단 고정</label>
+<input id="title" placeholder="제목" maxlength="150" aria-label="제목"><textarea id="body" placeholder="기간·장소·소개 등 소식 내용을 적어 주세요." aria-label="본문"></textarea><input id="link" type="url" inputmode="url" placeholder="관련 링크 (선택)" aria-label="관련 링크">
+<label class="attach" id="photoBox"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></svg>대표 사진 첨부<input hidden id="files" type="file" accept="image/*" multiple></label>
 <div id="thumbs" class="actions"></div><div class="actions"><button id="cancel">목록</button><button id="draft">임시저장</button><button id="preview">미리보기</button></div></section>
 <section hidden id="review"><article></article><div class="actions"><button id="back">다시 수정</button><button id="publish" class="primary">등록</button></div></section>
 <section id="notes" hidden></section>
@@ -19,4 +32,4 @@ article,summary{overflow-wrap:anywhere}summary{cursor:pointer}#notes article{mar
 <label>한국어<textarea id="koNote"></textarea></label>
 <label>English<textarea id="enNote"></textarea></label>
 <div class="actions"><button id="leaveNote">취소</button><button class="primary" id="checkNote">미리보기</button></div></section>
-<section id="reviewNote" hidden><div id="noteResult"></div><div class="actions"><button id="returnNote">돌아가기</button><button id="saveNote" class="primary">등록</button></div></section><script src="content.js?v=20261217zs"></script><script src="studio.js?v=20261217zs"></script></html>
+<section id="reviewNote" hidden><div id="noteResult"></div><div class="actions"><button id="returnNote">돌아가기</button><button id="saveNote" class="primary">등록</button></div></section><script src="content.js?v=20261219p"></script><script src="studio.js?v=20261219p"></script></html>

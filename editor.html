@@ -1,4 +1,4 @@
-﻿<!doctype html><html lang="ko"><meta charset="utf-8">
+<!doctype html><html lang="ko"><meta charset="utf-8">
 <meta name="robots" content="noindex"><title>한연진 포트폴리오 편집</title>
 <style>
 body{margin:auto;max-width:1060px;background:#f7f5ef;color:#213832;font:16px/1.6 "Malgun Gothic",sans-serif;padding:24px}
@@ -9,13 +9,30 @@ label{display:block;font-size:14px;margin:5px 0}
 input,textarea,button,select{padding:8px;border:1px solid #ccc;font:inherit;box-sizing:border-box}
 input,textarea{width:100%}textarea{height:160px}
 button{cursor:pointer;background:#244f43;color:white}button:disabled{opacity:.5}button:hover{background:#556b59}
+.thumb-preview{position:relative;aspect-ratio:1;background:#eee;overflow:hidden;margin:8px 0}
+.thumb-preview img{display:block;width:100%;height:100%;max-height:none;object-fit:cover}
+.thumb-position{margin:8px 0 12px}
+.thumb-position summary{font-size:14px;cursor:pointer}
+.thumb-position input[type=range]{display:block;padding:0;accent-color:#244f43}
+.thumb-position output{margin-left:4px;font-variant-numeric:tabular-nums}
+.thumb-position p{font-size:12px;margin:6px 0}
+.art-order{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.art-order button{padding:4px 6px;font-size:13px}
+.art-order[hidden]{display:none}
+#painting-order-mode button[aria-pressed=false]{color:#244f43;background:white}
+#order-help{font-size:13px;margin:4px 0}
 </style>
 <h1>HAN YEON JIN · 홈페이지 편집</h1>
-<p>Edge 또는 Chrome에서 site 폴더를 선택하세요. 저장 후 index.html을 열어 확인하고 GitHub에 반영하세요.</p>
+<p>Edge 또는 Chrome에서 site 폴더를 선택하세요. 로컬 저장 후 PC 검토본에서 확인하세요.</p>
 <header><button id="openSite">폴더 열기</button>
 <select id="mode"><option value="painting">회화</option><option value="character">일러스트</option><option value="story">스토리</option><option value="cv">이력</option><option value="info">작가 글 · 연락처 · 대표작</option></select>
 <button id="add" disabled>추가</button> <button id="save" disabled>로컬 저장</button> <span id="status"></span><div><input id="query" type="search" style="width:48%" placeholder="작품 번호 · 제목 · 연도 · 재료 검색"> <select id="filter"><option value="">전체</option><option value="sold">판매완료</option><option value="other">판매 표시 없음</option></select> <span id="count"></span> <span id="size"></span></div></header>
-<main></main>
+<div id="painting-order-mode" class="art-order" hidden>
+ <button type="button" id="order-year">연도별 순서</button>
+ <button type="button" id="order-all">ALL 순서 편집</button>
+</div>
+<p id="order-help" hidden></p><main></main>
+<script src="artwork-edge.js?v=20261219p"></script>
 <script>
 if(location.protocol!=='file:'){document.body.textContent='로컬 폴더에서 editor.html을 열어 주세요.';throw Error('Local only')}
 const $=s=>document.querySelector(s),main=$('main'),mode=$('#mode')
@@ -44,6 +61,46 @@ function field(box,title,obj,k,lines=false){
  }
  label.append(input);box.append(label)
 }
+const thumbPercent=value=>Number.isInteger(value)&&value>=0&&value<=100?value:50
+function thumbnailControls(box,photo,work){
+ const frame=document.createElement('div')
+ frame.className='thumb-preview'
+ photo.alt='정사각형 썸네일 미리보기'
+ frame.append(photo)
+ const panel=document.createElement('details')
+ panel.className='thumb-position'
+ panel.innerHTML='<summary>썸네일 위치 조정</summary><p>정사각형에서 잘리는 방향만 움직입니다.</p>'
+ const controls={}
+ const preview=()=>{
+  const x=Number(controls.thumbX.input.value),y=Number(controls.thumbY.input.value)
+  photo.style.cssText='object-position:'+x+'% '+y+'%;'+artworkThumbCrop(work.id,x,y)
+  refreshArtworkEdge(photo)
+ }
+ for(const [key,title] of [['thumbX','가로 위치'],['thumbY','세로 위치']]){
+  const label=document.createElement('label'),input=document.createElement('input'),output=document.createElement('output')
+  input.type='range';input.min='0';input.max='100';input.step='1';input.value=thumbPercent(work[key])
+  output.textContent=input.value+'%'
+  controls[key]={input,output}
+  input.oninput=()=>{
+   const value=Number(input.value)
+   if(value===50)delete work[key]
+   else work[key]=value
+   output.textContent=input.value+'%'
+   preview();mark()
+  }
+  label.append(title,output,input);panel.append(label)
+ }
+ const reset=document.createElement('button')
+ reset.type='button';reset.textContent='중앙으로 초기화'
+ reset.onclick=()=>{
+  for(const key of Object.keys(controls)){
+   delete work[key]
+   controls[key].input.value='50';controls[key].output.textContent='50%'
+  }
+  preview();mark()
+ }
+ panel.append(reset);box.append(frame,panel);preview()
+}
 async function capacity(){
  async function sum(dir){
  let bytes=0
@@ -59,12 +116,34 @@ async function capacity(){
 }
 function resetSearch(){$('#query').value='';$('#filter').value='';draw()}
 $('#query').oninput=$('#filter').onchange=draw
+function applyAllOrder(works,order){
+ if(!Array.isArray(order)||!order.length)return works
+ const ranks=new Map(order.map((id,i)=>[id,i]))
+ return works.sort((a,b)=>(ranks.get(a.id)??order.length)-(ranks.get(b.id)??order.length))
+}
+let useAllOrder=false
+function setOrderMode(all){
+ useAllOrder=all
+ resetSearch()
+}
+$('#order-year').onclick=()=>setOrderMode(false)
+$('#order-all').onclick=()=>setOrderMode(true)
 function draw(){
  if(!data)return
  const key=mode.value,list=data[key]
  main.replaceChildren();window.scrollTo(0,0);$('#add').disabled=key==='info'
+ const artworkList=key==='painting'||key==='character',orderHelp=$('#order-help')
+ const allOrder=key==='painting'&&useAllOrder
+ $('#painting-order-mode').hidden=key!=='painting'
+ $('#order-year').setAttribute('aria-pressed',String(!allOrder))
+ $('#order-all').setAttribute('aria-pressed',String(allOrder))
+ orderHelp.hidden=!artworkList
+ orderHelp.textContent=$('#query').value||$('#filter').value
+ ?'순서를 바꾸려면 검색어를 지우고 필터를 전체로 바꾸세요.'
+ :allOrder?'연도가 다른 작품도 함께 배치할 수 있습니다. 이 순서는 PAINTING의 전체(ALL) 목록에만 적용됩니다.'
+ :key==='painting'?'작품 아래의 앞·뒤 버튼으로 같은 연도 안에서 목록 순서를 바꿉니다.':'작품 아래의 앞·뒤 버튼으로 일러스트 목록 순서를 바꿉니다.'
  $('#count').textContent='';$('#query').disabled=key==='info';$('#filter').disabled=!['painting','character'].includes(key);if(key==='info'){
- field(main,'첫 화면 작품 번호를 쉼표로 구분해 주세요',data,'featured')
+ field(main,'첫 화면 작품 번호를 최대 5개까지 쉼표로 구분해 주세요',data,'featured')
  for(let i of [0,1]){
  field(main,i?'첫 문장 EN':'첫 문장 KO',data.quote,i)
  ;['철학','작가 소개','작가 노트'].forEach((label,j)=>field(main,label+(i?' EN':' KO'),i?data.english:data.bio,j,true))
@@ -76,9 +155,37 @@ function draw(){
  main.append(btn);return
  }
  let limit=24, matches=0
+ function displayedWorks(){
+  if(key!=='painting')return list
+  const ordered=[...list].sort((a,b)=>(b.year||'').localeCompare(a.year||''))
+  return allOrder?applyAllOrder(ordered,data.paintingAllOrder):ordered
+ }
+ function moveArtwork(work,neighbor,dir){
+ if(allOrder){
+  const ordered=displayedWorks()
+  const from=ordered.indexOf(work),to=ordered.indexOf(neighbor)
+  if(from<0||to<0||from===to)return
+  ordered.splice(from,1)
+  ordered.splice(to,0,work)
+  data.paintingAllOrder=ordered.map(w=>w.id)
+ }else{
+  const from=list.indexOf(work),to=list.indexOf(neighbor)
+  if(from<0||to<0||from===to)return
+  ;[list[from],list[to]]=[list[to],list[from]]
+ }
+ mark();showRows()
+ const card=main.querySelector('[data-artwork="'+work.id+'"]')
+ const buttons=Array.from(card?.querySelectorAll('.art-order button')||[])
+ const next=buttons.find(button=>!button.disabled&&Number(button.dataset.direction)===dir)
+   ||buttons.find(button=>!button.disabled)
+ next?.focus({preventScroll:true})
+ card?.scrollIntoView({block:'nearest'})
+ }
  function showRows(){
  matches=0;main.replaceChildren()
- list.forEach((w,i)=>{
+ const ordered=displayedWorks()
+ ordered.forEach((w,position)=>{
+ const i=key==='painting'?list.indexOf(w):position
  if(!Object.values(w).join(' ').toLowerCase().includes($('#query').value.toLowerCase()))return
  if(w.id&&$('#filter').value&&!!w.sold!==($('#filter').value==='sold'))return
  if(++matches>limit)return
@@ -88,8 +195,27 @@ function draw(){
  let sold=document.createElement('input');sold.type='checkbox';sold.style.width='auto';sold.checked=!!w.sold
  sold.onchange=()=>{w.sold=sold.checked;mark()}
  left.append(sold,' 판매완료',document.createElement('br'))
- let photo=new Image();photo.onload=()=>{if(photo.src.startsWith('blob:'))URL.revokeObjectURL(photo.src)};photo.loading='lazy';photo.src=pending.has('t'+w.id+'.webp')?URL.createObjectURL(pending.get('t'+w.id+'.webp')):'art/t'+w.id+'.webp'
- left.append(photo,'번호 '+w.id,document.createElement('br'))
+ const thumbnailFile=(w.thumbUseDetail===true?'':'t')+w.id+'.webp'
+ let photo=new Image();photo.onload=()=>{if(photo.src.startsWith('blob:'))URL.revokeObjectURL(photo.src)};photo.loading='lazy';photo.src=pending.has(thumbnailFile)?URL.createObjectURL(pending.get(thumbnailFile)):'art/'+thumbnailFile
+ const edge=artworkEdgeColumns(w.id,w.thumbUseDetail!==true)
+ if(edge)photo.dataset.edgeRight=edge
+ thumbnailControls(left,photo,w)
+ box.dataset.artwork=w.id
+ const order=document.createElement('div')
+ order.className='art-order'
+ const moves=allOrder?[[-1,'← 앞으로'],[1,'뒤로 →'],[0,'맨 앞으로']]:[[-1,'← 앞으로'],[1,'뒤로 →']]
+ for(const [dir,title] of moves){
+  const target=dir===0?0:position+dir
+  const neighbor=ordered[target],button=document.createElement('button')
+  button.type='button';button.dataset.direction=dir;button.textContent=title
+  button.setAttribute('aria-label',(w.title||'작품 '+w.id)+' '+title)
+  button.disabled=!neighbor||neighbor===w||target>=limit||!!$('#query').value||!!$('#filter').value||
+    (key==='painting'&&!allOrder&&(neighbor.year||'')!==(w.year||''))
+  button.onclick=()=>moveArtwork(w,neighbor,dir)
+  order.append(button)
+ }
+ left.append(order)
+ left.append('번호 '+w.id,document.createElement('br'))
  for(let [k,title] of Object.entries({title:'작품명',year:'제작 연도',size:'크기',medium:'재료',series:'연작'}))field(right,title,w,k)
  field(right,'작품 설명 (선택)',w,'description',true)
  }else if(key==='cv'){
@@ -159,7 +285,13 @@ $('#add').onclick=()=>{
  if(preview.returnValue!=='ok')return
  const {full,thumb}=await artworkFiles(file.files[0],img)
  pending.set(id+'.webp',full);pending.set('t'+id+'.webp',thumb)
- data[k].unshift({id,title:'',year:'',size:'',medium:'',series:''});mark();resetSearch()
+ data[k].unshift({id,title:'',year:'',size:'',medium:'',series:''})
+ if(k==='painting'){
+  const previous=Array.isArray(data.paintingAllOrder)?data.paintingAllOrder:[]
+  data.paintingAllOrder=[id,...previous]
+  data.featured=[id,...data.featured.filter(workId=>workId!==id)].slice(0,5)
+ }
+ mark();resetSearch()
  }finally{preview.remove();URL.revokeObjectURL(url);img.close()}
  }catch(e){alert(e.message)}finally{$('#save').disabled=false}
  }
@@ -177,10 +309,15 @@ $('#save').onclick=async()=>{
  if(!v)delete copy.links[k]
  else if(!/^https:\/\//i.test(v))throw Error('https 주소를 확인하세요. '+k)
  }
+ if(copy.featured.length>5)throw Error('첫 화면 작품은 5점까지 선택할 수 있습니다.')
  if(copy.featured.some(id=>!copy.painting.some(w=>w.id===id)))throw Error('대표작 번호를 확인하세요.')
  const works=[...copy.painting,...copy.character]
  if(!copy.featured.length||new Set(works.map(w=>w.id)).size!==works.length)throw Error('대표작과 중복 번호를 확인하세요.')
  if(works.some(w=>w.year&&!/^\d{4}$/.test(w.year)))throw Error('연도는 네 자리 숫자 또는 빈칸으로 입력하세요.')
+ if(Array.isArray(copy.paintingAllOrder)){
+  const valid=new Set(copy.painting.map(w=>w.id))
+  copy.paintingAllOrder=[...new Set(copy.paintingAllOrder.filter(id=>valid.has(id)))]
+ }
  const text='window.portfolio = '+JSON.stringify(copy,null,2)
  await capacity()
  const backup=await root.getDirectoryHandle('.local-backup',{create:true})

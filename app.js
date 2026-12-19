@@ -15,7 +15,12 @@ const sold=w=>w.sold?'<span class="sold">SOLD</span>':'<span class="sold sold-em
 const soldDot=w=>w.sold?'<span class="sold-dot" role="img" aria-label="'+t('판매완료','Sold')+'"></span>':''
 const asset=(w,p='')=> (d.artBase||'art/')+p+w.id+'.webp'
 const detail=w=>asset(w)
-const img=(w,thumb=false)=>`<img draggable="false" ${thumb?'loading="lazy"':''} src="${esc(thumb?asset(w,'t'):detail(w))}" alt="${esc(w.title||t('작품','Artwork'))}">`
+const thumbPercent=value=>Number.isInteger(value)&&value>=0&&value<=100?value:50
+const img=(w,thumb=false)=>{
+ const edge=artworkEdgeColumns(w.id,thumb&&w.thumbUseDetail!==true)
+ const crop=thumb?artworkThumbCrop(w.id,thumbPercent(w.thumbX),thumbPercent(w.thumbY)):null
+ return `<img draggable="false" ${edge?`data-edge-right="${edge}"`: ''} ${thumb?`loading="lazy" style="object-position:${thumbPercent(w.thumbX)}% ${thumbPercent(w.thumbY)}%${crop?';'+crop:''}"` : ''} src="${esc(thumb&&w.thumbUseDetail!==true?asset(w,'t'):detail(w))}" alt="${esc(w.title||t('작품','Artwork'))}">`
+}
 const meta=w=>{
  const medium=page==='character'&&w.medium==='Colored Pencil'?'':w.medium
  const size=page==='character'?'':w.size
@@ -95,7 +100,7 @@ function change(n){
  el.decode().then(show,show)
 }
 function home(){
- items=d.featured.map(id=>d.painting.find(w=>w.id===id)).filter(Boolean)
+ items=d.featured.map(id=>d.painting.find(w=>w.id===id)).filter(Boolean).slice(0,5)
  if(!items.length)items=d.painting.slice(0,5)
  if(!items.length){$('.showcase').textContent=d.quote[+en];return}
  slide=0
@@ -109,11 +114,17 @@ function home(){
  swipe($('.stage'),change)
  change(0)
 }
+function applyAllOrder(works,order){
+ if(!Array.isArray(order)||!order.length)return works
+ const ranks=new Map(order.map((id,i)=>[id,i]))
+ return works.sort((a,b)=>(ranks.get(a.id)??order.length)-(ranks.get(b.id)??order.length))
+}
 function gallery(){
  const paint=page==='painting'
  items=d[page].filter(w=>!paint||(!year||(w.year||'?')===year)&&(!series||series===w.series))
  if(paint){
  items.sort((a,b)=>b.year.localeCompare(a.year))
+ if(!year&&!series)applyAllOrder(items,d.paintingAllOrder)
  const filters=(values,active,key)=>`<div class="filters filters-${key}">${['',...values].map(v=>`<button class="${active===v?'active':''}" aria-pressed="${active===v}" data-${key}="${esc(v)}">${v==='?'?t('연도 미상','Undated'):esc(v)||(key==='year'?'ALL':t('전체 연작','All series'))}</button>`).join('')}</div>`
  const groups=[...new Set(d.painting.map(w=>w.series).filter(Boolean))]
  $('#filters').innerHTML=filters([...new Set(d.painting.map(w=>w.year||'?'))].sort((a,b)=>(+b||0)-(+a||0)),year,'year')+(groups.length?filters(groups,series,'series'):'')
@@ -201,17 +212,61 @@ function updateText(){
  const history=d.noteHistory||[]
  $('#noteArchive').innerHTML=history.length?'<details><summary>'+t('이전 작가노트 보기','Previous statements')+'</summary>'+history.map(w=>'<details><summary>'+esc(w.label)+'</summary>'+(w.lineBreaks?.[en?'en':'ko']?'<div class="artist-plain-text">'+esc(en?w.en:w.ko)+'</div>':paragraphs(en?w.en:w.ko))+'</details>').join('')+'</details>':''
 
- $('#artist .prose h2').textContent=t('Artist Biography | 작가 소개','Artist Biography')
- $('#artist-statement h2').textContent=t('Artist Statement | 작가노트','Artist Statement')
- $('#cv').textContent=t('CV | 작가 이력','CV')
+ $('#artist .prose h2').innerHTML=en?'Artist Biography':'작가 소개 <span class="english-subtitle">Artist Biography</span>'
+ $('#artist-statement h2').innerHTML=en?'Artist Statement':'작가노트 <span class="english-subtitle">Artist Statement</span>'
+ $('#cv').innerHTML=en?'CV':'작가 이력 <span class="english-subtitle">CV</span>'
  $('#career').innerHTML=d.cv.map(c=>'<h3>'+esc(en?c.head.split('|').pop():c.head)+'</h3>'+c.rows.map(row=>{
   let [date,...title]=row.split(' | ')
   return '<div class="cv-row"><span>'+esc(date)+'</span><span>'+esc(title.join(' | '))+'</span></div>'
  }).join('')).join('')
- const records=[...(posts||[]),...d.story]
+ const records=[...(posts||[])]
 
- $('#entries').innerHTML=records.filter(w=>w.type!=='방명록').map(s=>'<details><summary><time>'+esc(s.date)+'</time>'+esc(s.type)+' · '+esc(s.title)+'</summary><p>'+esc(s.body)+'</p>'+(s.photos||[]).filter(p=>/^media\/stories\/[a-z0-9-]+\.(webp|jpg)$/.test(p)).map(p=>'<img loading="lazy" draggable="false" alt="'+esc(s.title)+'" src="'+p+'">').join('')+'</details>').join('')
- if(message)message.textContent=t(intro,'For exhibitions, artwork purchases, collaborations, and commissions, please contact me by Instagram DM, email, or phone.')
+ const newsDateKey=value=>{const m=String(value||'').match(/^(\d{4})[./-](\d{1,2})(?:[./-](\d{1,2}))?/);return m?Number(m[1])*10000+Number(m[2])*100+Number(m[3]||0):0}
+ const noticeSort=(a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||newsDateKey(b.date)-newsDateKey(a.date)
+ const notices=records.filter(w=>w.section==='notice').sort(noticeSort)
+ const noticeArea=$('#news-notices'),noticeList=$('#notice-list'),noticeMore=$('#notice-more')
+ noticeArea.hidden=false
+ noticeList.replaceChildren();noticeMore.hidden=false
+ let noticeShown=Math.min(3,notices.length)
+ const drawNotices=()=>{
+  const slice=notices.slice(0,noticeShown)
+  noticeList.innerHTML=slice.map(s=>{
+   const url=/^https?:\/\//i.test(s.link||'')?s.link:''
+   return '<details class="news-notice"><summary><span class="notice-title">'+(s.pinned?'<span class="notice-pin">'+t('고정','Pinned')+'</span>':'')+esc(s.title)+'</span><time class="notice-date">'+esc(s.date)+'</time></summary>'+(s.body?'<div class="notice-body">'+esc(s.body)+'</div>':'')+(url?'<div class="notice-body"><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+t('자세히 보기','Read more')+'</a></div>':'')+'</details>'
+  }).join('')
+  noticeMore.disabled=noticeShown>=notices.length
+ }
+ drawNotices()
+ noticeMore.textContent=t('더보기 +','Show more +')
+ noticeMore.onclick=()=>{noticeShown=Math.min(noticeShown+3,notices.length);drawNotices()}
+ $('#news-notices .news-section-title').innerHTML=t('공지사항 <span>NOTICE</span>','Notices <span>NOTICE</span>')
+ $('#artist-news .news-section-title').innerHTML=t('작가소식 <span>ARTIST NEWS</span>','Artist news <span>ARTIST NEWS</span>')
+ const news=records.filter(w=>w.section!=='notice'&&w.type!=='방명록')
+ news.sort((a,b)=>newsDateKey(b.date)-newsDateKey(a.date))
+ const categoryLabels={
+  '전시':['전시소식','Exhibition'], '개인전':['전시소식','Exhibition'], '단체전':['전시소식','Exhibition'], '미술관 초대전':['전시소식','Exhibition'],
+  '수상·작가 선정':['수상·선정 소식','Awards & selection'], '기업·기관 협업':['협업 소식','Collaborations'], '아트북·출판':['출판 소식','Publications'], '언론·인터뷰':['보도·인터뷰','Press & interviews'], '기타 소식':['기타사항','Other news']
+ }
+ const renderCards=(items)=>{
+  const area=$('#artist-news'),section=$('#entries');area.hidden=!items.length;section.replaceChildren()
+  const grid=document.createElement('div');grid.className='news-grid'
+  grid.innerHTML=items.map(s=>{
+  const url=/^https?:\/\//i.test(s.link||'')?s.link:'',photos=(s.photos||[]).filter(p=>/^media\/stories\/[a-z0-9-]+\.(webp|jpg)$/.test(p)),showImage=s.format!=='text'&&photos.length>0
+  const linkLabel=(categoryLabels[s.type]||['작가소식','Artist news'])[en?1:0]
+  const image=showImage?'<button class="news-image-button" type="button" aria-label="'+esc(s.title)+' 전체 이미지 보기"><img class="news-thumb'+(photos[0].includes('hyehwa-art-fair')?' news-thumb-hyehwa':'')+'" loading="lazy" draggable="false" alt="'+esc(s.title)+'" src="'+photos[0]+'"></button>':'<div class="news-image-placeholder" aria-hidden="true"></div>'
+  return '<article class="news-card">'+image+'<div class="news-copy"><time class="news-date">'+esc(s.date)+'</time><h2>'+esc(s.title)+'</h2>'+(s.body?'<p class="news-body">'+esc(s.body)+'</p>':'')+(url?'<a class="news-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+linkLabel+'</a>':'')+'</div></article>'
+  }).join('')
+  section.append(grid)
+  let shown=3;const cards=[...grid.children];cards.slice(shown).forEach(card=>card.hidden=true)
+  if(cards.length>shown){const more=document.createElement('button');more.className='news-more';more.type='button';more.textContent=t('더보기 +','Show more +');more.onclick=()=>{const next=shown+3;cards.slice(shown,next).forEach(card=>card.hidden=false);shown=next;if(shown>=cards.length)more.remove()};section.append(more)}
+ }
+ renderCards(news)
+ const newsDialog=$('#newsImageDialog'),largeNewsImage=newsDialog.querySelector('img')
+ all('#entries .news-image-button').forEach(button=>button.onclick=()=>{const thumb=button.querySelector('img');largeNewsImage.src=thumb.src;largeNewsImage.alt=thumb.alt;newsDialog.showModal();document.documentElement.classList.add('news-image-open')})
+ $('#newsImageClose').onclick=()=>newsDialog.close()
+ newsDialog.onclick=e=>{if(e.target===newsDialog)newsDialog.close()}
+ newsDialog.onclose=()=>document.documentElement.classList.remove('news-image-open')
+ if(message)message.textContent=t(intro,'For exhibitions, artwork purchases, collaborations, and commissions, please contact me by DM, email, or phone.')
  const mail=contactArea.querySelector('.contact-email,a[href^="mailto:"]')
  const phone=contactArea.querySelector('.contact-phone,a[href^="tel:"]')
  for(const [link,value,url] of [[mail,d.email,'mailto:'+d.email],[phone,d.phone,'tel:'+d.phone.replace(/[^\d+]/g,'')]]){
@@ -314,7 +369,7 @@ document.onkeydown=e=>{
  if(dir&&dialog.open)view(pos+dir)
  else if(dir&&page==='home'&&items.length)change(dir)
 }
-for(const type of ['contextmenu','dragstart'])document.addEventListener(type,e=>{if(e.target.closest('img,.stage,.tile,.view'))e.preventDefault()})
+for(const type of ['contextmenu','dragstart'])document.addEventListener(type,e=>{if(e.target.closest('img,.stage,.tile,.view,.character-picture'))e.preventDefault()})
 updateText()
 render()
 

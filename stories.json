@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "id": "news-2026-12-hyehwa-sodam",
+    "date": "2026.12.19–2027.01.12",
+    "type": "단체전",
+    "title": "제9회 《혜화소담한 선물전》",
+    "body": "혜화아트센터",
+    "link": "https://www.instagram.com/p/DhC1UTkEbG7/?img_index=1",
+    "linkText": "전시소식",
+    "photos": [
+      "media/stories/hyehwa-art-fair.webp"
+    ]
+  },
+  {
+    "id": "news-2026-11-hidden-world",
+    "date": "2026.10.31–12.31",
+    "type": "개인전",
+    "title": "《숨겨진 세계로의 초대》",
+    "body": "서울 종로구 경희궁길 9 (카페느티)",
+    "link": "https://www.instagram.com/p/DfCqYdAH3w8/?img_index=1",
+    "linkText": "전시소식",
+    "photos": [
+      "media/stories/hidden-world-exhibition.webp"
+    ]
+  }
+]

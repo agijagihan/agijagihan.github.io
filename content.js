@@ -1,17 +1,103 @@
 window.portfolio = {
   "featured": [
-    44,
     97,
     96,
-    46,
-    87
+    99,
+    88,
+    46
   ],
   "painting": [
     {
-      "id": 44,
-      "title": "Before Becoming : 되어가기 전",
+      "id": 97,
+      "title": "저 너머 (Beyond)",
       "year": "2026",
-      "size": "273 × 116.8 cm",
+      "size": "60.0 × 45.5 cm",
+      "medium": "Oil on Canvas",
+      "series": "",
+      "thumbX": 15
+    },
+    {
+      "id": 96,
+      "title": "이름없는 구름 산",
+      "year": "2026",
+      "size": "162.2 × 130.3 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": ""
+    },
+    {
+      "id": 99,
+      "title": "화해 (Reconciliation)",
+      "year": "2026",
+      "size": "53.0 × 45.5 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "thumbX": 30
+    },
+    {
+      "id": 88,
+      "title": "수용 (Accept)",
+      "year": "2026",
+      "size": "27.3 × 22 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "thumbX": 35
+    },
+    {
+      "id": 46,
+      "title": "조우 (Cross paths)",
+      "year": "2026",
+      "size": "90.9 × 72.7 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "thumbX": 69
+    },
+    {
+      "id": 51,
+      "title": "발생 (Emergence)",
+      "year": "2026",
+      "size": "15 × 15 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": ""
+    },
+    {
+      "id": 92,
+      "title": "발아 (Germination)",
+      "year": "2026",
+      "size": "15 × 15 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "sold": true
+    },
+    {
+      "id": 93,
+      "title": "잠재 (Potential)",
+      "year": "2026",
+      "size": "15 × 15 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "sold": true
+    },
+    {
+      "id": 84,
+      "title": "회복하는 돌심장",
+      "year": "2026",
+      "size": "15 × 15 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": ""
+    },
+    {
+      "id": 80,
+      "title": "생명이 깃든 돌",
+      "year": "2026",
+      "size": "15 × 15 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": ""
+    },
+    {
+      "id": 81,
+      "title": "자라나는 촛불",
+      "year": "2026",
+      "size": "15 × 15 cm",
       "medium": "Acrylic Gouache on canvas",
       "series": ""
     },
@@ -25,254 +111,13 @@ window.portfolio = {
       "sold": true
     },
     {
-      "id": 46,
-      "title": "조우(Cross paths)",
-      "year": "2026",
-      "size": "90.9 × 72.7 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
-    },
-    {
-      "id": 51,
-      "title": "발생 Emergence",
-      "year": "2026",
-      "size": "15 × 15 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
-    },
-    {
-      "id": 57,
-      "title": "형성 과정의 조각2",
-      "year": "2026",
-      "size": "15 × 15 cm",
+      "id": 82,
+      "title": "준비 (Prepare)",
+      "year": "2025",
+      "size": "90 × 70 cm",
       "medium": "Acrylic Gouache on canvas",
       "series": "",
       "sold": true
-    },
-    {
-      "id": 70,
-      "title": "형성 과정의 조각3",
-      "year": "2026",
-      "size": "15 × 15 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": "",
-      "sold": true
-    },
-    {
-      "id": 78,
-      "title": "아직 열리지 않은 세계",
-      "year": "2026",
-      "size": "45.5 × 53 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": "",
-      "sold": true
-    },
-    {
-      "id": 80,
-      "title": "상징적 오브제 2) 생명이 깃든 돌",
-      "year": "2026",
-      "size": "15 × 15 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
-    },
-    {
-      "id": 81,
-      "title": "상징적 오브제 1) 자라나는 촛불",
-      "year": "2026",
-      "size": "15 × 15 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
-    },
-    {
-      "id": 84,
-      "title": "상징적 오브제 3) 회복하는 돌심장",
-      "year": "2026",
-      "size": "15 × 15 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
-    },
-    {
-      "id": 87,
-      "title": "내면으로 향하는 길",
-      "year": "2026",
-      "size": "27.3 × 22 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": "",
-      "sold": true
-    },
-    {
-      "id": 88,
-      "title": "수용(Accept)",
-      "year": "2026",
-      "size": "27.3 × 22 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
-    },
-    {
-      "id": 40,
-      "title": "극복(overcome)",
-      "year": "2025",
-      "size": "12 × 12 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": "",
-      "sold": true
-    },
-    {
-      "id": 45,
-      "title": "Lucky Hug",
-      "year": "2025",
-      "size": "15 × 15 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": "",
-      "sold": true
-    },
-    {
-      "id": 56,
-      "title": "Change : 변화",
-      "year": "2025",
-      "size": "12 × 12 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": "",
-      "sold": true
-    },
-    {
-      "id": 58,
-      "title": "마법의 해바라기",
-      "year": "2025",
-      "size": "27.3 × 22 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": "",
-      "sold": true
-    },
-    {
-      "id": 59,
-      "title": "마법의 달콤머핀",
-      "year": "2025",
-      "size": "22 × 22 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
-    },
-    {
-      "id": 60,
-      "title": "마법의 몬스테라",
-      "year": "2025",
-      "size": "27.3 × 22 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": "",
-      "sold": true
-    },
-    {
-      "id": 61,
-      "title": "마법의 쿠키박스",
-      "year": "2025",
-      "size": "22 × 22 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": "",
-      "sold": true
-    },
-    {
-      "id": 62,
-      "title": "머리속의 우주 (Universe Inside the Head)",
-      "year": "2025",
-      "size": "53 × 53 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
-    },
-    {
-      "id": 65,
-      "title": "인내를 품은 노력 (Effort Woven with Patience)",
-      "year": "2025",
-      "size": "34.8 × 27.3 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": "",
-      "sold": true
-    },
-    {
-      "id": 67,
-      "title": "피스티스 : 신뢰의 별 (Pistis Astera)",
-      "year": "2025",
-      "size": "22 × 27.3 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": "",
-      "sold": true
-    },
-    {
-      "id": 68,
-      "title": "향기로운 추억 : Fragrant Memory",
-      "year": "2025",
-      "size": "60.6 × 72.7 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
-    },
-    {
-      "id": 69,
-      "title": "Growth : 성장",
-      "year": "2025",
-      "size": "12 × 12 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": "",
-      "sold": true
-    },
-    {
-      "id": 71,
-      "title": "하얀추억 White Memory",
-      "year": "2025",
-      "size": "60.6 × 72.7 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
-    },
-    {
-      "id": 72,
-      "title": "이아마 : 회복의 별 (Iama Astera)",
-      "year": "2025",
-      "size": "22 × 27.3 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": "",
-      "sold": true
-    },
-    {
-      "id": 73,
-      "title": "파레아 : 위로의 별 (Parea Astera)",
-      "year": "2025",
-      "size": "22 × 27.3 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": "",
-      "sold": true
-    },
-    {
-      "id": 74,
-      "title": "엘피스 : 소망의 별 (Elpis Astera)",
-      "year": "2025",
-      "size": "22 × 27.3 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": "",
-      "sold": true
-    },
-    {
-      "id": 75,
-      "title": "핑크빛 설렘",
-      "year": "2025",
-      "size": "27.3 × 22 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": "",
-      "sold": true
-    },
-    {
-      "id": 76,
-      "title": "푸른 사유",
-      "year": "2025",
-      "size": "27.3 × 22 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": "",
-      "sold": true
-    },
-    {
-      "id": 77,
-      "title": "구름이 품은 기억 (Memories Held by Clouds)",
-      "year": "2025",
-      "size": "116.8 × 91.0 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
     },
     {
       "id": 79,
@@ -283,160 +128,104 @@ window.portfolio = {
       "series": ""
     },
     {
-      "id": 82,
-      "title": "Prepare : 준비",
+      "id": 77,
+      "title": "구름이 품은 기억",
       "year": "2025",
-      "size": "90 × 70 cm",
+      "size": "116.8 × 91.0 cm",
       "medium": "Acrylic Gouache on canvas",
       "series": "",
-      "sold": true
+      "thumbY": 76
     },
     {
-      "id": 94,
-      "title": "그때의 겨울이야기",
+      "id": 68,
+      "title": "향기로운 추억",
       "year": "2025",
-      "size": "23 × 20 cm",
+      "size": "60.6 × 72.7 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": ""
+    },
+    {
+      "id": 71,
+      "title": "하얀추억",
+      "year": "2025",
+      "size": "60.6 × 72.7 cm",
       "medium": "Acrylic Gouache on canvas",
       "series": "",
-      "sold": true
+      "thumbY": 75
     },
     {
-      "id": 95,
-      "title": "반짝이던 어느 겨울날",
+      "id": 65,
+      "title": "인내를 품은 노력",
       "year": "2025",
-      "size": "23 × 20 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
-    },
-    {
-      "id": 98,
-      "title": "차갑지만 따뜻했던 하얀친구",
-      "year": "2025",
-      "size": "23 × 20 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
-    },
-    {
-      "id": 43,
-      "title": "하얀페르소나 (White mask, persona)",
-      "year": "2024",
-      "size": "40 × 40 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
-    },
-    {
-      "id": 47,
-      "title": "Yummy Cube",
-      "year": "2024",
-      "size": "15 × 15 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": "",
-      "sold": true
-    },
-    {
-      "id": 49,
-      "title": "감정의 공간 : emotional space_1",
-      "year": "2024",
-      "size": "65.1 × 80.3 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
-    },
-    {
-      "id": 50,
-      "title": "감정의 공간 : emotional space_2",
-      "year": "2024",
-      "size": "65.1 × 80.3 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
-    },
-    {
-      "id": 52,
-      "title": "기억의 조각-모순",
-      "year": "2024",
-      "size": "60.6 × 50.5 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
-    },
-    {
-      "id": 53,
-      "title": "단 하나의.. (Only one..)",
-      "year": "2024",
-      "size": "72.7 × 60.6 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": "",
-      "sold": true
-    },
-    {
-      "id": 63,
-      "title": "Happy Pain (행복한 고통)",
-      "year": "2024",
-      "size": "162.2 × 130.3 cm (100호)",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
-    },
-    {
-      "id": 64,
-      "title": "용기를 입은 호기심 (Curiosity Dressed in Courage)",
-      "year": "2024",
       "size": "34.8 × 27.3 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
+      "series": "",
+      "sold": true,
+      "thumbY": 72
     },
     {
-      "id": 66,
-      "title": "Noise",
-      "year": "2024",
-      "size": "90.9 × 72.7 cm",
+      "id": 62,
+      "title": "머리속의 우주",
+      "year": "2025",
+      "size": "53 × 53 cm",
       "medium": "Acrylic Gouache on canvas",
       "series": ""
     },
     {
-      "id": 83,
-      "title": "희망적인 환상 (hopeful illusion)",
-      "year": "2024",
-      "size": "40 × 40 cm",
+      "id": 59,
+      "title": "마법의 달콤머핀",
+      "year": "2025",
+      "size": "22 × 22 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": ""
+    },
+    {
+      "id": 67,
+      "thumbY": 78,
+      "title": "피스티스 : 신뢰의 별 (Pistis Astera)",
+      "year": "2025",
+      "size": "22 × 27.3 cm",
       "medium": "Acrylic Gouache on canvas",
       "series": "",
       "sold": true
     },
     {
-      "id": 85,
-      "title": "DreamSpot",
-      "year": "2024",
-      "size": "40 × 40 cm",
+      "id": 73,
+      "thumbY": 70,
+      "title": "파레아 : 위로의 별 (Parea Astera)",
+      "year": "2025",
+      "size": "22 × 27.3 cm",
       "medium": "Acrylic Gouache on canvas",
-      "series": ""
-    },
-    {
-      "id": 86,
-      "title": "꿈꾸는 페르소나 (Dreaming Persona)",
-      "year": "2024",
-      "size": "40 × 40 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
-    },
-    {
-      "id": 89,
-      "title": "잠재의식의 공간",
-      "year": "2024",
-      "size": "40 × 40 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
-    },
-    {
-      "id": 42,
-      "title": "자라다 (Grow)",
-      "year": "2023",
-      "size": "44 × 13 cm",
-      "medium": "Acrylic Gouache, Colored Pencils (Paper Flowerpot Template)",
       "series": "",
       "sold": true
     },
     {
-      "id": 48,
-      "title": "나무는 여름이 덥지 않을까",
-      "year": "2023",
-      "size": "62.5 × 47.5 cm",
+      "id": 72,
+      "thumbY": 72,
+      "title": "이아마 : 회복의 별 (Iama Astera)",
+      "year": "2025",
+      "size": "22 × 27.3 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "sold": true
+    },
+    {
+      "id": 74,
+      "thumbY": 79,
+      "title": "엘피스 : 소망의 별 (Elpis Astera)",
+      "year": "2025",
+      "size": "22 × 27.3 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "sold": true
+    },
+    {
+      "id": 45,
+      "thumbX": 54,
+      "thumbY": 90,
+      "title": "Lucky Hug",
+      "year": "2025",
+      "size": "15 × 15 cm",
       "medium": "Acrylic Gouache on canvas",
       "series": "",
       "sold": true
@@ -458,13 +247,286 @@ window.portfolio = {
       "series": ""
     },
     {
-      "id": 90,
-      "title": "백일몽",
-      "year": "2026",
-      "size": "15.8 × 15.8 cm",
+      "id": 98,
+      "title": "차갑지만 따뜻했던 하얀친구",
+      "year": "2025",
+      "size": "23 × 20 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": ""
+    },
+    {
+      "id": 95,
+      "title": "반짝이던 어느 겨울날",
+      "year": "2025",
+      "size": "23 × 20 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": ""
+    },
+    {
+      "id": 94,
+      "title": "그때의 겨울이야기",
+      "year": "2025",
+      "size": "23 × 20 cm",
       "medium": "Acrylic Gouache on canvas",
       "series": "",
       "sold": true
+    },
+    {
+      "id": 40,
+      "title": "극복 (overcome)",
+      "year": "2025",
+      "size": "12 × 12 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "sold": true
+    },
+    {
+      "id": 56,
+      "title": "변화 (Change)",
+      "year": "2025",
+      "size": "12 × 12 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "sold": true
+    },
+    {
+      "id": 69,
+      "title": "성장 (Growth)",
+      "year": "2025",
+      "size": "12 × 12 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "sold": true
+    },
+    {
+      "id": 60,
+      "title": "마법의 몬스테라",
+      "year": "2025",
+      "size": "27.3 × 22 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "sold": true,
+      "thumbY": 63
+    },
+    {
+      "id": 58,
+      "thumbX": 62,
+      "thumbY": 78,
+      "title": "마법의 해바라기",
+      "year": "2025",
+      "size": "27.3 × 22 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "sold": true
+    },
+    {
+      "id": 75,
+      "title": "핑크빛 설렘",
+      "year": "2025",
+      "size": "27.3 × 22 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "sold": true
+    },
+    {
+      "id": 64,
+      "title": "용기를 입은 호기심",
+      "year": "2024",
+      "size": "34.8 × 27.3 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": ""
+    },
+    {
+      "id": 66,
+      "title": "Noise",
+      "year": "2024",
+      "size": "90.9 × 72.7 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": ""
+    },
+    {
+      "id": 63,
+      "title": "행복한 고통 (Happy Pain)",
+      "year": "2024",
+      "size": "162.2 × 130.3 cm (100호)",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "thumbY": 34
+    },
+    {
+      "id": 89,
+      "title": "잠재의식의 공간 (Subconscious Space)",
+      "year": "2024",
+      "size": "40 × 40 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": ""
+    },
+    {
+      "id": 43,
+      "title": "하얀페르소나 (White mask, persona)",
+      "year": "2024",
+      "size": "40 × 40 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": ""
+    },
+    {
+      "id": 86,
+      "title": "꿈꾸는 페르소나 (Dreaming Persona)",
+      "year": "2024",
+      "size": "40 × 40 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": ""
+    },
+    {
+      "id": 83,
+      "title": "희망적인 환상 (hopeful illusion)",
+      "year": "2024",
+      "size": "40 × 40 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "sold": true
+    },
+    {
+      "id": 47,
+      "thumbX": 52,
+      "thumbY": 80,
+      "title": "Yummy Cube",
+      "year": "2024",
+      "size": "15 × 15 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "sold": true
+    },
+    {
+      "id": 85,
+      "title": "DreamSpot",
+      "year": "2024",
+      "size": "40 × 40 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": ""
+    },
+    {
+      "id": 49,
+      "title": "감정의 공간 (emotional space_1)",
+      "year": "2024",
+      "size": "65.1 × 80.3 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "thumbY": 70
+    },
+    {
+      "id": 50,
+      "title": "감정의 공간 (emotional space_2)",
+      "year": "2024",
+      "size": "65.1 × 80.3 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "thumbY": 79
+    },
+    {
+      "id": 53,
+      "title": "단 하나의.. (Only one..)",
+      "year": "2024",
+      "size": "72.7 × 60.6 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "sold": true,
+      "thumbY": 64
+    },
+    {
+      "id": 52,
+      "title": "기억의 조각-모순",
+      "year": "2024",
+      "size": "60.6 × 50.5 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": ""
+    },
+    {
+      "id": 48,
+      "title": "나무는 여름이 덥지 않을까",
+      "year": "2023",
+      "size": "62.5 × 47.5 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "sold": true
+    },
+    {
+      "id": 42,
+      "thumbX": 37,
+      "thumbUseDetail": true,
+      "title": "자라다 (Grow)",
+      "year": "2023",
+      "size": "44 × 13 cm",
+      "medium": "Acrylic Gouache, Colored Pencils (Paper Flowerpot Template)",
+      "series": "",
+      "sold": true
+    },
+    {
+      "id": 76,
+      "title": "푸른 사유",
+      "year": "2025",
+      "size": "27.3 × 22 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "sold": true
+    },
+    {
+      "id": 61,
+      "thumbX": 49,
+      "thumbY": 51,
+      "title": "마법의 쿠키박스",
+      "year": "2025",
+      "size": "22 × 22 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "sold": true
+    },
+    {
+      "id": 57,
+      "title": "형성 과정의 조각2",
+      "year": "2026",
+      "size": "15 × 15 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "sold": true
+    },
+    {
+      "id": 70,
+      "title": "형성 과정의 조각3",
+      "year": "2026",
+      "size": "15 × 15 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "sold": true
+    },
+    {
+      "id": 78,
+      "thumbX": 82,
+      "thumbY": 94,
+      "title": "아직 열리지 않은 세계",
+      "year": "2026",
+      "size": "45.5 × 53 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "sold": true
+    },
+    {
+      "id": 87,
+      "title": "내면으로 향하는 길",
+      "year": "2026",
+      "size": "27.3 × 22 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": "",
+      "sold": true
+    },
+    {
+      "id": 44,
+      "thumbUseDetail": true,
+      "title": "되어가기 전 (Before Becoming)",
+      "year": "2026",
+      "size": "273 × 116.8 cm",
+      "medium": "Acrylic Gouache on canvas",
+      "series": ""
     },
     {
       "id": 91,
@@ -476,46 +538,13 @@ window.portfolio = {
       "sold": true
     },
     {
-      "id": 92,
-      "title": "발아 (Germination)",
+      "id": 90,
+      "title": "백일몽",
       "year": "2026",
-      "size": "15 × 15 cm",
+      "size": "15.8 × 15.8 cm",
       "medium": "Acrylic Gouache on canvas",
       "series": "",
       "sold": true
-    },
-    {
-      "id": 93,
-      "title": "잠재 Potential",
-      "year": "2026",
-      "size": "15 × 15 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": "",
-      "sold": true
-    },
-    {
-      "id": 96,
-      "title": "이름없는 구름 산",
-      "year": "2026",
-      "size": "162.2 × 130.3 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
-    },
-    {
-      "id": 97,
-      "title": "저 너머 (Beyond)",
-      "year": "2026",
-      "size": "60.0 × 45.5 cm",
-      "medium": "Oil on Canvas",
-      "series": ""
-    },
-    {
-      "id": 99,
-      "title": "화해 (Reconciliation)",
-      "year": "2026",
-      "size": "53.0 × 45.5 cm",
-      "medium": "Acrylic Gouache on canvas",
-      "series": ""
     }
   ],
   "character": [
@@ -533,7 +562,8 @@ window.portfolio = {
       "year": "",
       "size": "",
       "medium": "Colored Pencil",
-      "series": ""
+      "series": "",
+      "thumbX": 27
     },
     {
       "id": 30,
@@ -541,7 +571,8 @@ window.portfolio = {
       "year": "",
       "size": "",
       "medium": "Colored Pencil",
-      "series": ""
+      "series": "",
+      "thumbX": 14
     },
     {
       "id": 32,
@@ -549,7 +580,8 @@ window.portfolio = {
       "year": "",
       "size": "",
       "medium": "Colored Pencil",
-      "series": ""
+      "series": "",
+      "thumbX": 23
     },
     {
       "id": 33,
@@ -565,7 +597,8 @@ window.portfolio = {
       "year": "",
       "size": "",
       "medium": "Colored Pencil",
-      "series": ""
+      "series": "",
+      "thumbX": 22
     },
     {
       "id": 35,
@@ -573,7 +606,8 @@ window.portfolio = {
       "year": "",
       "size": "",
       "medium": "Colored Pencil",
-      "series": ""
+      "series": "",
+      "thumbX": 26
     },
     {
       "id": 36,
@@ -597,7 +631,8 @@ window.portfolio = {
       "year": "",
       "size": "",
       "medium": "Colored Pencil",
-      "series": ""
+      "series": "",
+      "thumbX": 18
     },
     {
       "id": 14,
@@ -621,7 +656,8 @@ window.portfolio = {
       "year": "",
       "size": "",
       "medium": "Colored Pencil",
-      "series": ""
+      "series": "",
+      "thumbX": 86
     },
     {
       "id": 17,
@@ -629,7 +665,8 @@ window.portfolio = {
       "year": "",
       "size": "",
       "medium": "Colored Pencil",
-      "series": ""
+      "series": "",
+      "thumbX": 27
     },
     {
       "id": 18,
@@ -637,7 +674,8 @@ window.portfolio = {
       "year": "",
       "size": "",
       "medium": "Colored Pencil",
-      "series": ""
+      "series": "",
+      "thumbX": 70
     },
     {
       "id": 19,
@@ -733,7 +771,8 @@ window.portfolio = {
       "year": "",
       "size": "",
       "medium": "Colored Pencil",
-      "series": ""
+      "series": "",
+      "thumbX": 18
     },
     {
       "id": 39,
@@ -905,5 +944,67 @@ window.portfolio = {
       "1": true,
       "2": true
     }
-  }
+  },
+  "paintingAllOrder": [
+    97,
+    96,
+    99,
+    88,
+    46,
+    51,
+    92,
+    93,
+    82,
+    79,
+    84,
+    80,
+    81,
+    41,
+    57,
+    70,
+    78,
+    87,
+    44,
+    77,
+    68,
+    71,
+    65,
+    64,
+    66,
+    63,
+    62,
+    59,
+    89,
+    43,
+    86,
+    83,
+    67,
+    73,
+    72,
+    74,
+    45,
+    47,
+    54,
+    55,
+    85,
+    98,
+    95,
+    94,
+    49,
+    50,
+    53,
+    52,
+    40,
+    56,
+    69,
+    60,
+    58,
+    75,
+    76,
+    61,
+    48,
+    91,
+    90,
+    42
+  ]
 }
