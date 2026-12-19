@@ -157,31 +157,18 @@ footer .language{margin-top:4px;border:0;background:transparent;font-size:12px;l
 }
 @media(max-width:700px){
  header{position:relative}
- header nav{position:static;padding:12px 0;font-size:14px}
+ header nav{position:static;padding:4px 0;font-size:14px}
  .language-picker{top:7px;right:calc(50% - 50vw + 7px)}
  .globe svg{width:20px;height:20px}
  #languages{right:8px}
- .menu-links{max-width:none;width:100%;flex-wrap:nowrap;justify-content:center;gap:clamp(5px,1.6vw,8px);font-size:13px;letter-spacing:normal}
- .menu-links>a{white-space:nowrap}
+ .menu-links{display:grid;width:100%;max-width:408px;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px 0;font-size:clamp(13px,4vw,16px);letter-spacing:normal}
+ .menu-links>a{display:flex;align-items:center;justify-content:center;min-height:44px;white-space:nowrap}
  .language button{height:40px}
-}
-@media(max-width:350px){
- .menu-links{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto auto;row-gap:5px;column-gap:0}
  .menu-links>a:nth-child(1){grid-column:1/3}
  .menu-links>a:nth-child(2){grid-column:3/5}
  .menu-links>a:nth-child(3){grid-column:5/7}
  .menu-links>a:nth-child(4){grid-column:2/4}
  .menu-links>a:nth-child(5){grid-column:4/6}
-}
-@media(max-width:420px){
-
- .menu-links{column-gap:clamp(4px,1.6vw,6px);letter-spacing:normal}
-}
-@media(max-width:395px){
- .menu-links{font-size:13px;letter-spacing:normal}
-}
-@media(max-width:343px){
- .menu-links{column-gap:9px}
 }
 #entries{display:block;text-align:left;color:inherit}
 #news-notices{margin:0 0 46px}
