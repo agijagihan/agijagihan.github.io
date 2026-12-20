@@ -290,14 +290,15 @@ function updateText(){
    (/전시|개인전|단체전|아트페어|Exhibitions|Art Fairs/i.test(c.head)
     ?entry.split(/, | \(|(?<=아트북 전시) /)[0]
     :entry.split(/(?<=상|입선|특선), |(?<=특별상)(?=\()/)[0])
-  const extra=entry.slice(primary.length)
+  const suffix=entry.slice(primary.length)
+  const extra=proseScreen.matches?suffix.replace(/^\s*,\s*/,''):suffix
   return '<div class="cv-row"><span>'+esc(date)+'</span><span><strong>'+esc(primary)+'</strong>'+(extra?'<small>'+esc(extra)+'</small>':'')+'</span></div>'
  }).join('')+'</div></div>').join('')
  const records=[...(posts||[])]
 
  const newsDateKey=value=>{const m=String(value||'').match(/^(\d{4})[./-](\d{1,2})(?:[./-](\d{1,2}))?/);return m?Number(m[1])*10000+Number(m[2])*100+Number(m[3]||0):0}
  const noticeSort=(a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||newsDateKey(b.date)-newsDateKey(a.date)
- const notices=records.filter(w=>w.section==='notice').sort(noticeSort)
+ const notices=records.filter(w=>w.section==='notice'&&(!w.mobileOnly||proseScreen.matches)).sort(noticeSort)
  const noticeArea=$('#news-notices'),noticeList=$('#notice-list'),noticeMore=$('#notice-more')
  noticeArea.hidden=false
  noticeList.replaceChildren()
@@ -306,8 +307,10 @@ function updateText(){
   const slice=notices.slice(0,noticeShown)
   noticeList.innerHTML=slice.map(s=>{
    const url=/^https?:\/\//i.test(s.link||'')?s.link:''
+   if(s.mobileOnly&&!s.body&&!url)return '<div class="news-notice schedule">'+esc(s.title)+'</div>'
    return '<details class="news-notice"><summary><span class="notice-title">'+(s.pinned?'<span class="notice-pin">'+t('고정','Pinned')+'</span>':'')+esc(s.title)+'</span><time class="notice-date">'+esc(s.date)+'</time></summary>'+(s.body?'<div class="notice-body">'+esc(s.body)+'</div>':'')+(url?'<div class="notice-body"><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+t('자세히 보기','Read more')+'</a></div>':'')+'</details>'
   }).join('')
+  if(proseScreen.matches&&!notices.length&&posts)noticeList.textContent=t('현재 소식이 없습니다.','There is no news at the moment.')
   noticeMore.hidden=noticeShown>=notices.length
  }
  drawNotices()
@@ -315,6 +318,10 @@ function updateText(){
  noticeMore.onclick=()=>{noticeShown=Math.min(noticeShown+3,notices.length);drawNotices()}
  $('#news-notices .news-section-title').innerHTML=t('공지사항 <span>NOTICE</span>','Notices <span>NOTICE</span>')
  $('#artist-news .news-section-title').innerHTML=t('작가소식 <span>ARTIST NEWS</span>','Artist news <span>ARTIST NEWS</span>')
+ if(proseScreen.matches){
+  $('#news-notices .news-section-title').innerHTML=t('공지사항 <span>Notice</span>','Notice')
+  $('#artist-news .news-section-title').innerHTML=t('작가소식 <span>Artist News</span>','Artist News')
+ }
  const news=records.filter(w=>w.section!=='notice'&&w.type!=='방명록')
  news.sort((a,b)=>newsDateKey(b.date)-newsDateKey(a.date))
  const categoryLabels={

@@ -599,7 +599,7 @@ footer .social-icons{gap:.8px}
   font-size:14px;font-weight:400;line-height:1.68;letter-spacing:normal;
   text-align:left;word-break:normal;line-break:strict;overflow-wrap:anywhere;text-wrap:pretty
  }
- #artist .prose :is(#biography,#note) .artist-plain-text{white-space:normal;text-wrap:pretty}
+ #artist .prose :is(#biography,#note) .artist-plain-text{white-space:normal;text-wrap:wrap}
  #biography p,#note p,#noteArchive p,#philosophy p{word-break:normal}
  #philosophy{padding-top:18px}
  #philosophy .artist-plain-text p{white-space:normal}
@@ -631,3 +631,13 @@ footer .social-icons{gap:.8px}
 }
 
 #artist #philosophy.custom-spacing p,#artist .prose :is(#biography,#note).custom-spacing .artist-plain-text{white-space:pre-wrap}
+
+@media(max-width:700px){
+ #artist :is(#philosophy,#biography,#note,#noteArchive) :is(p,.artist-plain-text),#character :is(.wingdy-story,.wingdy-person) p{
+  text-align:left;word-break:normal;line-break:auto;overflow-wrap:anywhere;text-wrap:wrap
+ }
+ .viewer .tools .close,#newsImageClose{-webkit-tap-highlight-color:transparent;outline:none;box-shadow:none;appearance:none}
+ .viewer .tools .close:focus-visible,#newsImageClose:focus-visible{outline:1px solid #888;outline-offset:-8px}
+ @media(pointer:coarse){.viewer .tools .close:focus-visible,#newsImageClose:focus-visible{outline:none}}
+ #notice-list .schedule{padding:14px 0;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;font-size:14px}
+}
