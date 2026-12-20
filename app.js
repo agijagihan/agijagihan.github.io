@@ -35,7 +35,7 @@ const meta=w=>{
  return [w.year,size,medium].filter(Boolean).map(esc).join(' · ')
 }
 const detailMeta=w=>{
- const fields=[w.year,w.size,w.medium].filter(Boolean)
+ const fields=[w.year,w.size,page==='character'?'':w.medium].filter(Boolean)
  const lines=fields.map(value=>'<span>'+esc(value)+'</span>').join('')
  return '<small class="note desktop-meta">'+meta(w)+'</small><small class="note mobile-meta">'+lines+'</small>'
 }
@@ -178,7 +178,7 @@ function characterText(){
   row.querySelector('img').alt=row.querySelector('h3').textContent
  })
  localized($('#panel-works h2'),'Colored Pencil Illustrations')
- localized($('#panel-digital h2'),'Digital')
+ localized($('#panel-digital h2'),'Digital Illustration')
  const films=all('.video-grid figure')
  const more=$('.digital-more')
  const batch=4
@@ -192,8 +192,6 @@ function characterText(){
  more.dataset.ready="true"
  for(const fig of films){
   const caption=fig.querySelector('figcaption')
-  const label=fig.dataset.titleEn||{'media/haechi.mp4':'Happy Haechi','media/dragon.mp4':'May Everything Go Well'}[fig.querySelector('video').dataset.src]
-  if(label&&caption)localized(caption,esc(label))
   const watch=fig.querySelector('.watch')
   if(watch&&caption)watch.ariaLabel=t('영상 재생','Play video')+' · '+caption.textContent
  }
@@ -217,7 +215,6 @@ function tileTitle(title){
 function gallery(){
  const paint=page==='painting'
  items=d[page].filter(w=>!paint||(!year||(w.year||'?')===year)&&(!series||series===w.series))
- if(!paint&&en)items=items.map(w=>({...w,title:w.titleEn||illustrationTitles[w.id]||w.title}))
  if(paint){
  items.sort((a,b)=>b.year.localeCompare(a.year))
  if(!year&&!series)applyAllOrder(items,d.paintingAllOrder)
@@ -321,10 +318,314 @@ async function loadPosts(){
  if(Array.isArray(result)){posts=result;updateText()}
  }catch{if(page==='story')$('#entries').insertAdjacentText('afterbegin',t('새 글을 불러오지 못했습니다. ','Unable to load recent posts. '))}
 }
+const cvEnglish = {
+ "2026. 11-12 | 《숨겨진 세계로의 초대》 카페느티 (대상문화재단 주관·후원 작가 선정 초대 개인전)": [
+  "Into a Hidden World",
+  "Cafe Neuti (Invited solo exhibition, selected and sponsored by the Daesang Cultural Foundation, organizer)"
+ ],
+ "2026. 03 | 《미완의 세계》 로하갤러리 (초대 개인전)": [
+  "An Unfinished World",
+  "Roha Gallery (Invited solo exhibition)"
+ ],
+ "2025. 11 | 《A DREAMING WINGDY》 슈갤러리 (초대 개인전)": [
+  "A DREAMING WINGDY",
+  "Shu Gallery (Invited solo exhibition)"
+ ],
+ "2025. 02 | 《기억의조각들》 복정동 카페 캠퍼 (신진작가 발굴 공모 개인전)": [
+  "Fragments of Memory",
+  "Cafe Camper, Bokjeong-dong (Solo exhibition selected through an open call for emerging artists)"
+ ],
+ "2025. 12 | 《CROSS OVER Vol.54 In Japan》 Irorimura Gallery, 일본 오사카 (국제 그룹 초대전)": [
+  "CROSS OVER Vol.54 In Japan",
+  "Irorimura Gallery, Osaka, Japan (International group exhibition by invitation)"
+ ],
+ "2025. 02–03 | 《Land of the Empress》 Liberty of Art Gallery, 태국 방콕 스쿰빗 (여성 작가 초대 단체전)": [
+  "Land of the Empress",
+  "Liberty of Art Gallery, Sukhumvit, Bangkok, Thailand (Invitational group exhibition of women artists)"
+ ],
+ "2024. 11 | 《하얀분위기전 (WhiteMood)》 신사이바시 갤러리, 일본 오사카 (초대 3인전)": [
+  "WhiteMood",
+  "Shinsaibashi Gallery, Osaka, Japan (Three-artist exhibition by invitation)"
+ ],
+ "2023. 09–10 | 《지구환경 치유와 생명복원 프로젝트》 싱가포르 아트 뮤지엄 (GLOBAL DAO ART)": [
+  "Healing the Earth and Restoring Life",
+  "Singapore Art Museum (GLOBAL DAO ART project)"
+ ],
+ "2023. 08 | GLOBAL DAO ART전, 도쿄 YMCA, 일본 (프로젝트 단체전)": [
+  "GLOBAL DAO ART",
+  "Tokyo YMCA, Japan (Group project exhibition)"
+ ],
+ "2023. 06 | HKICSHOW 홍콩 일러스트 크리에이티브쇼 (한국 참여 작가 선정)": [
+  "HKICSHOW – Hong Kong Illustration and Creative Show",
+  "Selected to participate as a Korean artist"
+ ],
+ "2026. 11 | 2026 경주아트페어, 경주화백컨벤션센터(HICO) 1층 Hall, JHJ GALLERY부스": [
+  "2026 Gyeongju Art Fair",
+  "JHJ GALLERY booth, first-floor hall, Gyeongju Hwabaek International Convention Center (HICO)"
+ ],
+ "2026. 10 | 청주국제아트페어, 청주예술의전당 전관, 혜화아트센터 부스": [
+  "Cheongju International Art Fair",
+  "Hyehwa Art Center booth, throughout Cheongju Arts Center"
+ ],
+ "2026. 04–05 | 제17회 뱅크아트페어(BAF), SETEC Hall2, ArtNGallery": [
+  "17th Bank Art Fair (BAF)",
+  "ArtNGallery, Hall 2, SETEC"
+ ],
+ "2025. 11 | Uprising Festa Vol.1, SETEC 제3전시실 (초대 단독 부스)": [
+  "Uprising Festa Vol.1",
+  "Hall 3, SETEC (Solo booth by invitation)"
+ ],
+ "2025. 09 | 《언노운바이브》 호텔 아트페어, 안다즈 서울 강남": [
+  "Unknown Vibe Hotel Art Fair",
+  "Andaz Seoul Gangnam"
+ ],
+ "2025. 01 | 2025 G-ART SHOW, COEX A Hall (맘스홀릭 베이비페어 콜라보)": [
+  "2025 G-ART SHOW",
+  "Hall A, COEX (Collaboration with Momsholic Baby Fair)"
+ ],
+ "2024. 12 | 제13회 서울아트쇼(SEOUL ART SHOW), COEX A Hall": [
+  "13th SEOUL ART SHOW",
+  "Hall A, COEX"
+ ],
+ "2024. 07 | URBAN BREAK – URBAN & STREET ART FESTIVAL, COEX B Hall": [
+  "URBAN BREAK – URBAN & STREET ART FESTIVAL",
+  "Hall B, COEX"
+ ],
+ "2024. 07 | THE SEOUL ILLUSTRATION FAIR Vol.17, COEX C Hall": [
+  "THE SEOUL ILLUSTRATION FAIR Vol.17",
+  "Hall C, COEX"
+ ],
+ "2023. 11 | 2023 GISAS in 거제 삼성호텔 아트페어, 거제 삼성호텔 5층": [
+  "2023 GISAS in Geoje – Samsung Hotel Art Fair",
+  "5th floor, Samsung Hotel Geoje"
+ ],
+ "2026. 12 | 제9회 《혜화소담한 선물전》 혜화아트센터": [
+  "9th Hyehwa Art Fair – A Gift of Simple Joys",
+  "Hyehwa Art Center"
+ ],
+ "2026. 05 | 《연결된 소우주 (붉은 실과 꿈꾸는 정원)》 P&C토탈갤러리 (아기자기한·장소연 초대 2인전)": [
+  "Connected Microcosms (The Red Thread and a Dreaming Garden)",
+  "P&C Total Gallery (Invited duo exhibition with agijagiHAN and Jang So-yeon)"
+ ],
+ "2026. 02 | 《라포디움 선정작가전》 로하갤러리": [
+  "LAPODIUM Selected Artists Exhibition",
+  "Roha Gallery"
+ ],
+ "2025. 12 | 《The JIN Gift House》 진송갤러리 화랑 (7인 크리스마스 선물전)": [
+  "The JIN Gift House",
+  "Jinsong Gallery (Christmas gift exhibition featuring seven artists)"
+ ],
+ "2025. 10 | 《LAPODIUM》 로하갤러리 & 로하아트타운 (단체전)": [
+  "LAPODIUM",
+  "Roha Gallery & Roha Art Town (Group exhibition)"
+ ],
+ "2025. 09 | 《Open Space》 소품전, 로하갤러리 & 로하아트타운": [
+  "Open Space",
+  "Small works exhibition, Roha Gallery & Roha Art Town"
+ ],
+ "2025. 09 | 《VIVID22》 알파문구갤러리 (㈜알파 × 슈갤러리 특별전)": [
+  "VIVID22",
+  "Alpha Stationery Gallery (Special exhibition by Alpha Co., Ltd. × Shu Gallery)"
+ ],
+ "2025. 09 | Art Discovery Project 2025 《The Harmony》 아지트 미술관 × SpaceD9 (공모전시)": [
+  "Art Discovery Project 2025 – The Harmony",
+  "Ajit Art Museum × SpaceD9 (Juried exhibition)"
+ ],
+ "2025. 07 | 제17회 옴니보어 아트쇼, 마루아트센터 특별관": [
+  "17th Omnivore Art Show",
+  "Special Exhibition Hall, Maru Art Center"
+ ],
+ "2025. 05 | 《357 PART02: Beyond Boundaries》 더스퀘어즈갤러리 (7인전)": [
+  "357 PART02: Beyond Boundaries",
+  "The Squares Gallery (Seven-artist exhibition)"
+ ],
+ "2025. 04 | 《명동컬쳐 프로젝트 MEET》 명동아트브리즈 × 콘스랄라 (초대 그룹전)": [
+  "Myeongdong Culture Project MEET",
+  "Myeongdong Art Breeze × Konsralla (Invitational group exhibition)"
+ ],
+ "2025. 03 | 《Unfolding Five》 김정숙갤러리, 월미도 (초대 단체전)": [
+  "Unfolding Five",
+  "Kim Jung-sook Gallery, Wolmido (Invitational group exhibition)"
+ ],
+ "2024. 11 | 꾸비버스 캐릭터 콜라보 단체전, 추계예술대학교 창조관": [
+  "Kkubiverse Character Collaboration",
+  "Changjo Hall, Chugye University for the Arts (Group exhibition)"
+ ],
+ "2024. 07 | 《MIND YOUR COLOR》 데일리아트스토리 마인드유어컬러 (신진작가 단체전)": [
+  "MIND YOUR COLOR",
+  "Daily Art Story, Mind Your Color (Group exhibition of emerging artists)"
+ ],
+ "2024. 07 | 콘스랄라 아트북 전시 콘스랄라 카페 갤러리": [
+  "Konsralla Art Book Exhibition",
+  "Konsralla Cafe Gallery"
+ ],
+ "2024. 06 | 《HECHYEOMOYEO_06》 종로 KOTE ART SPACE (단체전)": [
+  "HECHYEOMOYEO_06",
+  "KOTE ART SPACE, Jongno (Group exhibition)"
+ ],
+ "2024. 05 | 천하제일 미술대회 × 성수설렁탕 콜라보 기획전, Holy Water Studio, 성수동": [
+  "Cheonhajeil Art Competition × Seongsu Seolleongtang",
+  "Special collaborative exhibition, Holy Water Studio, Seongsu-dong"
+ ],
+ "2024. 04 | Stairs 단체전 《시너지》 마르티 갤러리": [
+  "Stairs Group Exhibition – Synergy",
+  "Marti Gallery"
+ ],
+ "2024. 03 | 더문랩스 × 국제가우디재단 디지털 팝업전, 성수 에스팩토리 (공모전시)": [
+  "The Moon Labs × International Gaudí Foundation Digital Pop-Up Exhibition",
+  "S-Factory, Seongsu (Juried exhibition)"
+ ],
+ "2023. 12 | 《Save the Bees, Save the Earth》 꿀벌 보호 아트 프로젝트, 위플갤러리 (단체전)": [
+  "Save the Bees, Save the Earth",
+  "Bee conservation art project, Weple Gallery (Group exhibition)"
+ ],
+ "2023. 10–11 | 서울 YMCA 120주년 기념 및 기후위기 극복을 위한 특별전시 (GLOBAL DAO ART)": [
+  "Seoul YMCA 120th Anniversary Special Exhibition on the Climate Crisis",
+  "GLOBAL DAO ART"
+ ],
+ "2023. 10 | 《We're Super Shy & Oh Say It Ditto》 갤러리 아레피 (목꼬지 × Aleffe 기획전)": [
+  "We're Super Shy & Oh Say It Ditto",
+  "Gallery Aleffe (Curated by Mokkoji × Aleffe)"
+ ],
+ "2023. 09 | 《Web3 Creator Festival 2023》 인천 남동 소래아트홀 (소래포구 공모전시)": [
+  "Web3 Creator Festival 2023",
+  "Sorae Arts Hall, Namdong-gu, Incheon (Soraepogu juried exhibition)"
+ ],
+ "2023. 09 | 《RUBYMART ep.05 TABULA RASA》 꼴라보하우스 문래 (콜라보 기획 공모 작가 선정 전시)": [
+  "RUBYMART ep.05 TABULA RASA",
+  "Collabo House, Mullae (Selected through an open call for a collaborative exhibition)"
+ ],
+ "2023. 08 | 《나무는 여름이 덥지 않을까?》 갤러리 더 칼라·신한커머스 (목꼬지 기획전)": [
+  "Don't Trees Get Hot in Summer?",
+  "Gallery The Color · Shinhan Commerce (Curated by Mokkoji)"
+ ],
+ "2023. 08 | 《여름날의 동화》, Gallery Geoje (초대 단체전)": [
+  "A Summer Fairy Tale",
+  "Gallery Geoje (Invitational group exhibition)"
+ ],
+ "2023. 07 | 《백남준과 젊은 후예들》 스파치오 위르 갤러리, 롯데백화점 일산점 (4인전)": [
+  "Nam June Paik and His Young Successors",
+  "Spazio Wir Gallery, Lotte Department Store, Ilsan (Four-artist exhibition)"
+ ],
+ "2023. 01 | 계묘년 토끼띠 해 특별전, 위플갤러리": [
+  "Year of the Rabbit Special Exhibition",
+  "Weple Gallery"
+ ],
+ "2022. 12 | 《Wonder of Winter》 엔페타 디지털아트 갤러리 (크리스마스 기획전)": [
+  "Wonder of Winter",
+  "NFETA Digital Art Gallery (Curated Christmas exhibition)"
+ ],
+ "2022. 12 | 위플 9인 그룹전, 위플갤러리 / 크리스마스 리미티드 그룹전": [
+  "Weple Nine-Artist Group Exhibition",
+  "Weple Gallery / Christmas Limited Group Exhibition"
+ ],
+ "2022. 11 | 《Collecting Vol.1 NFT 점, 선, 면》 DDP 서울 (기획전)": [
+  "Collecting Vol.1 NFT – Point, Line, Plane",
+  "DDP, Seoul (Curated exhibition)"
+ ],
+ "2022. 10 | 《NFT IS ATTITUDE》, 디자인하우스 모이소 (전시 및 기획)": [
+  "NFT IS ATTITUDE",
+  "Design House Moiso (Exhibiting and curating)"
+ ],
+ "2022. 09 | 《디지털 아트 세계로의 전시회》 엔페타 디지털아트 갤러리 (초대전)": [
+  "Into the World of Digital Art",
+  "NFETA Digital Art Gallery (Invitational exhibition)"
+ ],
+ "2022. 09 | 《Part02. 새로운 연결방식에 대하여》 Off Node Space (디지털아트 콘텐츠 전시회)": [
+  "Part02. On New Ways of Connecting",
+  "Off Node Space (Digital art content exhibition)"
+ ],
+ "2022. 08 | 작은가지전 《쉬어가기》, 8883아트스튜디오 (일러스트 단체전)": [
+  "Little Branch Exhibition – Taking a Break",
+  "8883 Art Studio (Group illustration exhibition)"
+ ],
+ "2023. 09 | Web3 Creator Festival 2023 소래포구 공모전 일반부문 우수상, ㈜더문랩스": [
+  "Excellence Award, General Division",
+  "Web3 Creator Festival 2023 Soraepogu Open Competition, The Moon Labs"
+ ],
+ "2022. 12 | 제37회 (사)한국일러스트레이션학회, 디자인 & 일러스트레이션 국제공모전 특별상(김교만상)": [
+  "Special Prize (Kim Kyo-man Award)",
+  "37th International Design & Illustration Competition, Korea Society of Illustration"
+ ],
+ "2022. 11 | 제16회 I LOVE CHARACTER Awards 특별상(한국웹툰산업협회 회장상)": [
+  "Special Prize (President's Award, Korea Webtoon Industry Association)",
+  "16th I LOVE CHARACTER Awards"
+ ],
+ "2006. 11 | 제26회 부산산업디자인전람회 브랜드 개발(CI·BI) 부문 입선, 보수동 브랜드 개발": [
+  "Selected Entry, Brand Development (CI · BI)",
+  "26th Busan Industrial Design Exhibition, Bosu-dong brand development"
+ ],
+ "2006. 10 | 제4회 BIEAF 부산국제환경예술제 공모전 특선": [
+  "Special Selection",
+  "4th Busan International Environmental Art Festival (BIEAF) Competition"
+ ],
+ "2024. 09 | KBS Joy 아트 서바이벌 예능 프로그램 《그림자》 아티스트 참여": [
+  "Shadow",
+  "Participating artist, KBS Joy art competition show"
+ ],
+ "2023. 11 | 《요즘예술가들》 50인 아티스트 선정 및 GSG 매거진 단행본 등재": [
+  "Artists of Today",
+  "Selected as one of 50 artists and featured in a book published by GSG Magazine"
+ ],
+ "2023. 09 | GSG 매거진 시즌 4 《심연》 아티스트 인터뷰": [
+  "The Abyss",
+  "Artist interview, GSG Magazine, Season 4"
+ ],
+ "2023. 09 | TABULA RASA 전시 관련 아티스트 프로필 영상 인터뷰": [
+  "TABULA RASA",
+  "Artist profile video interview for the exhibition"
+ ],
+ "2023. 07 | WAVVE OTT 방송 프로그램 《원얼스 아트피아》 24인 디지털 아티스트 참가 및 출연": [
+  "One Earth: Artpia",
+  "Appeared and competed as one of 24 digital artists on WAVVE"
+ ],
+ "2023. 04 | Youniverse 콘텐츠 작가 인터뷰 및 웹 매거진 등재": [
+  "Youniverse",
+  "Artist interview and online magazine feature"
+ ],
+ "2023. 03 | NFETA 인터뷰 《한국, 아트와 사랑에 빠지다》 (유튜브)": [
+  "Korea Falls in Love with Art",
+  "NFETA interview on YouTube"
+ ],
+ "2023. 03 | MOADO Film 유튜브 및 MOADO GSG 매거진 인터뷰": [
+  "MOADO Film and MOADO GSG Magazine",
+  "YouTube and magazine interviews"
+ ],
+ "2023. 01 | 월간 캐릭터 매거진 《I LOVE CHARACTER》 1월호 수상 관련 인터뷰 기사 게재": [
+  "I LOVE CHARACTER",
+  "Interview about the award in the January issue of the monthly magazine"
+ ],
+ "2024.12 | 더현대 서울 × 얀카펫 《Make It Together》 팝업전시 및 한국청소년재단 재능기부 프로젝트": [
+  "The Hyundai Seoul × Yan Carpet – Make It Together",
+  "Pop-up exhibition and volunteer art project with the Korea Youth Foundation"
+ ],
+ "2024 | 국악FM 《바투의 상사디야》, 한양스캔들 〈산탈꺼야 썸탈꺼야〉 앨범 커버 원화 제작": [
+  "Batu's Sangsadiya, Gugak FM",
+  "Original album cover artwork for Hanyang Scandal's “San Talkkeoya Sseom Talkkeoya”"
+ ],
+ "2018.01 | ㈜교원 빨간펜 교육용 스마트패드 게임 디자인": [
+  "Kyowon Red Pen",
+  "Educational smart pad game design"
+ ],
+ "2017.08 | 꿀잠코디 캐릭터 및 로고 디자인": [
+  "Kkuljam Cody",
+  "Character and logo design"
+ ],
+ "2016.08 | ㈜아이스크림에듀 홈런 교육용 영어 콘텐츠 삽화 제작": [
+  "i-Scream Edu Home-Learn",
+  "Illustrations for educational English content"
+ ]
+}
 const proseScreen=matchMedia('(max-width:700px)')
 proseScreen.addEventListener('change',()=>updateText())
 function updateText(){
  document.documentElement.lang=en?'en':'ko'
+ const profileName=$('.profile-role').parentElement.firstChild
+ if(profileName.nodeType===Node.TEXT_NODE){
+  const profile=profileName.parentElement
+  profile.dataset.originalName ??= profileName.data
+  profileName.data=en?'Han Yeon Jin | agijagiHAN':profile.dataset.originalName
+ }
  $('.artist-tabs').setAttribute('aria-label',t('작가 정보','Artist information'))
  $('[data-artist-tab="bio"]').textContent=t('작가 소개','Biography')
  $('[data-artist-tab="statement"]').textContent=t('작가 노트','Statement')
@@ -364,11 +665,12 @@ function updateText(){
  $('#career').innerHTML=d.cv.map(c=>'<div class="cv-group"><h3>'+esc(en?c.head.split('|').pop():c.head).replace(/\s*\|\s*(.*)$/,'<small>$1</small>')+'</h3><div>'+c.rows.map(row=>{
   let [date,...title]=row.split(' | ')
   const entry=title.join(' | ')
-  const primary=entry.match(/^.*?》/)?.[0] ||
+  const translation=en && cvEnglish[row]
+  const primary=translation?.[0] || entry.match(/^.*?》/)?.[0] ||
    (/전시|개인전|단체전|아트페어|Exhibitions|Art Fairs/i.test(c.head)
     ?entry.split(/, | \(|(?<=아트북 전시) /)[0]
     :entry.split(/(?<=상|입선|특선), |(?<=특별상)(?=\()/)[0])
-  const suffix=entry.slice(primary.length)
+  const suffix=translation ? " "+translation[1] : entry.slice(primary.length)
   const extra=proseScreen.matches?suffix.replace(/^\s*,\s*/,''):suffix
   return '<div class="cv-row"><span>'+esc(date)+'</span><span><strong>'+esc(primary)+'</strong>'+(extra?'<small>'+esc(extra)+'</small>':'')+'</span></div>'
  }).join('')+'</div></div>').join('')
@@ -471,6 +773,13 @@ function updateText(){
   qr.querySelector('figcaption').textContent=t('인스타그램 QR','Instagram QR')
  }
 
+ for(const area of [footer,contactArea]){
+  for(const link of area.querySelectorAll('a[href]')){
+   if(!['http:', 'https:'].includes(link.protocol)||link.origin===location.origin)continue
+   link.target='_blank'
+   link.relList.add('noopener','noreferrer')
+  }
+ }
 }
 function render(){
  viewRequest++
@@ -555,3 +864,10 @@ if(location.protocol==='https:' && location.hostname==='agijagihan.github.io'){
  document.addEventListener('visibilitychange',checkRelease)
  setInterval(checkRelease,60000)
 }
+
+document.querySelector('#panel-digital').addEventListener('play', event => {
+ if (event.target.tagName !== 'VIDEO' || event.target.paused) return
+ for (const video of event.currentTarget.querySelectorAll('video')) {
+  if (video !== event.target && !video.paused) video.pause()
+ }
+}, true)

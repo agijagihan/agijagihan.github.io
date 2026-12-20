@@ -197,7 +197,7 @@ footer .language{margin-top:4px;border:0;background:transparent;font-size:12px;l
 #entries .news-grid{display:flex;flex-wrap:wrap;justify-content:center;column-gap:24px;row-gap:38px;max-width:1050px;margin:0 auto}
 #entries .news-card{flex:0 0 calc((100% - 48px)/3);text-align:center;min-width:0}
 #entries .news-no-image{flex-basis:100%}
-#entries .news-image-button{display:block;width:100%;aspect-ratio:1.5/1;padding:0;border:0;background:#f7f6f2;overflow:hidden;cursor:zoom-in}
+#entries .news-image-button{display:block;width:100%;aspect-ratio:1.5/1;padding:0;border:0;background:#f7f6f2;overflow:hidden;cursor:pointer}
 #entries .news-image-placeholder{width:100%;aspect-ratio:1.5/1}
 #entries .news-thumb{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 #entries .news-thumb-hyehwa{object-position:72% center}
@@ -574,12 +574,14 @@ footer .social-icons{gap:.8px}
  #artist .prose>h2,.news-section-title,#character .character-heading{font-size:18px;row-gap:4px}
  #entries .news-card{flex-basis:100%;max-width:460px}
  #news-notices:has(#notice-list:empty){margin-bottom:24px}
+}
  .menu-toggle[aria-expanded=true],.viewer .tools .close,#newsImageClose{
   display:grid;place-items:center;width:44px;height:44px;box-sizing:border-box;padding:0;
   color:#343230;border:0;border-radius:50%;font-size:0;
   background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23292929' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='11' stroke='%23888888' stroke-width='1'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E") center/24px no-repeat
  }
  .menu-toggle[aria-expanded=true] svg,.viewer .tools .close svg{display:none}
+@media(max-width:700px){
  main>section:not([hidden]),.stage img.first,.stage img.forward,.stage img.backward,.showcase .bar,.motto,.view img{animation:none}
  .viewer{display:flex;flex-direction:column}
  .viewer .tools{flex:none;height:clamp(44px,8vh,65px);gap:0}
@@ -679,6 +681,8 @@ footer .social-icons{gap:.8px}
  .showcase .motto{padding:12px 0 0}
  .showcase blockquote{margin-top:0}
  .artist-tabs a{padding:4px 14px;min-height:35px}
+ #artist .artist-tabs a,#character .character-tabs a{padding-block:5px 3px;line-height:1.35}
+ #news-notices{padding-top:14px}
  .cv-group h3{font:500 16px/1.65 Arial,'Malgun Gothic',sans-serif}
  .cv-group h3 small{font:400 13px/1.65 Arial,'Malgun Gothic',sans-serif}
  .tile .art-name,.tile .title-en{font-weight:500}
@@ -705,4 +709,36 @@ footer .social-icons{gap:.8px}
  #contact .contact-message{font-size:clamp(13px,4.1vw,16px);text-align:center}
  #character .video-grid{gap:20px 12px}
  #character .video-grid figure{flex-basis:calc((100% - 12px)/2)}
+}
+
+@media(max-width:700px){
+ .showcase .motto{padding-top:4px}
+ .viewer .note.mobile-meta:not(:empty){row-gap:0}
+ html[lang=ko] #character .wingdy-story .character-heading~p:not(:last-child){margin-bottom:0}
+ html[lang=ko] #character .wingdy-story p.joined{display:inline;margin-right:0}
+ html[lang=ko] #character .wingdy-story p.joined+p{display:inline;margin-left:0}
+ html[lang=ko] #character .wingdy-story p.joined+p::before{content:" "}
+ html[lang=ko] #character .wingdy-story br:has(+.story-break){display:none}
+ html[lang=ko] #character .wingdy-story p:not(:last-child).story-break,
+ html[lang=ko] #character .wingdy-story span.story-break{display:block;padding-top:17px}
+ html[lang=ko] #character .wingdy-story p.story-break:last-child{margin-top:17px}
+ html[lang=ko] #character .wingdy-story{font-size:14px;line-height:1.68;padding-inline:4px}
+ html[lang=ko] #character .wingdy-story p{margin-inline:0}
+ html[lang=ko] #character .wingdy-story p:nth-last-child(2){margin-top:0}
+}
+
+@media(max-width:700px){
+ #panel-digital .video-grid figcaption{margin-top:7px;line-height:20px}
+ html[lang=en] #artist :is(#philosophy,#biography,#note,#noteArchive) :is(p,.artist-plain-text),
+ html[lang=en] #artist :is(#philosophy,#biography,#note),
+ html[lang=en] #character :is(.wingdy-story,.wingdy-person) p{
+  text-align:left;word-break:normal;overflow-wrap:anywhere;text-wrap:wrap;
+  -webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3;
+  letter-spacing:-.01em;max-width:none
+ }
+}
+
+@media(min-width:701px){
+ #notice-list .schedule,#notice-list .news-notice summary{display:flex;align-items:baseline;gap:8px}
+ #notice-list .schedule::before,#notice-list .news-notice summary::before{content:"•";color:#686560;flex:none}
 }
