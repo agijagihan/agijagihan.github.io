@@ -3,34 +3,34 @@
     "id": "notice-2027-3",
     "section": "notice",
     "format": "text",
-    "mobileOnly": true,
     "date": "2026.12.20",
     "title": "2027년 3월 충남 아산 [당림미술관] 초대개인전 준비중.",
     "body": "",
     "link": "",
-    "photos": []
+    "photos": [],
+    "titleEn": "Invited solo exhibition in preparation at Danglim Art Museum, Asan, Chungcheongnam-do · March 2027."
   },
   {
     "id": "notice-2027-5",
     "section": "notice",
     "format": "text",
-    "mobileOnly": true,
     "date": "2026.12.20",
     "title": "2027년 5월 [풍자의 봄] 협업 초대 솔로전 예정.",
     "body": "",
     "link": "",
-    "photos": []
+    "photos": [],
+    "titleEn": "Invited solo exhibition in collaboration with Spring of Satire, scheduled for May 2027."
   },
   {
     "id": "notice-2027-9",
     "section": "notice",
     "format": "text",
-    "mobileOnly": true,
     "date": "2026.12.20",
     "title": "2027년 9월 [혜화아트센터] 초대 개인전 예정.",
     "body": "",
     "link": "",
-    "photos": []
+    "photos": [],
+    "titleEn": "Invited solo exhibition at Hyehwa Art Center, scheduled for September 2027."
   },
   {
     "id": "news-2026-12-hyehwa-sodam",
@@ -42,7 +42,9 @@
     "linkText": "전시소식",
     "photos": [
       "media/stories/hyehwa-art-fair.webp"
-    ]
+    ],
+    "titleEn": "9th Hyehwa Art Fair · A Little Gift",
+    "bodyEn": "Hyehwa Art Center"
   },
   {
     "id": "news-2026-11-hidden-world",
@@ -54,6 +56,8 @@
     "linkText": "전시소식",
     "photos": [
       "media/stories/hidden-world-exhibition.webp"
-    ]
+    ],
+    "titleEn": "Into a Hidden World",
+    "bodyEn": "Café Neuti, 9 Gyeonghuigung-gil, Jongno-gu, Seoul"
   }
 ]

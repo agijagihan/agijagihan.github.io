@@ -870,7 +870,7 @@ window.portfolio = {
       ]
     },
     {
-      "head": "수상 |  Awards",
+      "head": "수상·수여 |  Awards & Honors",
       "rows": [
         "2023. 09 | Web3 Creator Festival 2023 소래포구 공모전 일반부문 우수상, ㈜더문랩스",
         "2022. 12 | 제37회 (사)한국일러스트레이션학회, 디자인 & 일러스트레이션 국제공모전 특별상(김교만상)",

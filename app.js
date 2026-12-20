@@ -1,30 +1,43 @@
 const d=window.portfolio,$=s=>document.querySelector(s),dialog=$('dialog[aria-label]')
 let en=false
 try{en=localStorage.getItem('lang')==='en'}catch{}
-let page,items=[],pos=0,year='',series='',slide=0,paused=true,timer,serial=0
+let page,items=[],pos=0,year='',series='',slide=0,serial=0
 const t=(ko,eng)=>en?eng:ko
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const icons={
-play:'<path d="M6 3L20 12 6 21Z"/>',pause:'<path d="M8 3V21M16 3V21"/>',
 close:'<path d="M3 3L21 21M3 21L21 3"/>',
 star:'<path d="M12 0Q13 11 22 12Q13 13 12 24Q11 13 2 12Q11 11 12 0M20 1Q20 5 24 5Q20 5 20 9Q20 5 16 5Q20 5 20 1"/>'
 }
 const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24">${icons[k]||'<path d="M3 21L20 4M5 4H20V19"/>'}</svg>`
-const arrow=dir=>`<button class="${dir}" aria-label="${dir==='prev'?t('이전 작품','Previous'):t('다음 작품','Next')}"><svg viewBox="0 0 38 22"><path d="${dir==='prev'?'M37 11H1L11 2M1 11L11 20':'M1 11H37L27 2M37 11L27 20'}"/></svg></button>`
+const arrow=dir=>`<button class="round-arrow ${dir}" type="button" aria-label="${dir==='prev'?t('이전 작품','Previous'):t('다음 작품','Next')}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" stroke="#888" stroke-width="1" fill="none"/><path d="M10 7.5 14.5 12 10 16.5" stroke="#292929" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>`
 const sold=w=>w.sold?'<span class="sold">SOLD</span>':'<span class="sold sold-empty" aria-hidden="true">SOLD</span>'
 const soldDot=w=>w.sold?'<span class="sold-dot" role="img" aria-label="'+t('판매완료','Sold')+'"></span>':''
 const asset=(w,p='')=> (d.artBase||'art/')+p+w.id+'.webp'
 const detail=w=>asset(w)
 const thumbPercent=value=>Number.isInteger(value)&&value>=0&&value<=100?value:50
+// Only request gallery images within roughly one row of the viewport.
+const thumbObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries){
+  if(!isIntersecting||!target.isConnected||!target.dataset.thumbSrc)continue
+  thumbObserver.unobserve(target)
+  target.src=target.dataset.thumbSrc
+  delete target.dataset.thumbSrc
+ }
+},{rootMargin:'200px 0px'}):null
 const img=(w,thumb=false)=>{
  const edge=artworkEdgeColumns(w.id,thumb&&w.thumbUseDetail!==true)
  const crop=thumb?artworkThumbCrop(w.id,thumbPercent(w.thumbX),thumbPercent(w.thumbY)):null
- return `<img draggable="false" ${edge?`data-edge-right="${edge}"`: ''} ${thumb?`loading="lazy" style="object-position:${thumbPercent(w.thumbX)}% ${thumbPercent(w.thumbY)}%${crop?';'+crop:''}"` : ''} src="${esc(thumb&&w.thumbUseDetail!==true?asset(w,'t'):detail(w))}" alt="${esc(w.title||t('작품','Artwork'))}">`
+ return `<img draggable="false" ${edge?`data-edge-right="${edge}"`: ''} ${thumb?`loading="lazy" style="object-position:${thumbPercent(w.thumbX)}% ${thumbPercent(w.thumbY)}%${crop?';'+crop:''}"` : ''} ${thumb&&thumbObserver?'data-thumb-src':'src'}="${esc(thumb&&w.thumbUseDetail!==true?asset(w,'t'):detail(w))}" alt="${esc(w.title||t('작품','Artwork'))}">`
 }
 const meta=w=>{
  const medium=page==='character'&&w.medium==='Colored Pencil'?'':w.medium
  const size=page==='character'?'':w.size
  return [w.year,size,medium].filter(Boolean).map(esc).join(' · ')
+}
+const detailMeta=w=>{
+ const fields=[w.year,w.size,w.medium].filter(Boolean)
+ const lines=fields.map(value=>'<span>'+esc(value)+'</span>').join('')
+ return '<small class="note desktop-meta">'+meta(w)+'</small><small class="note mobile-meta">'+lines+'</small>'
 }
 const num=i=>String(i).padStart(2,'0')
 function swipe(el,move){
@@ -73,7 +86,7 @@ async function view(i){
  }
  pos=target
  if(!dialog.open)dialog.showModal()
- $('.viewer').innerHTML=`<div class="tools">${num(pos+1)} / ${num(items.length)}<span class="share-controls"><button type="button" class="share-work" aria-live="polite">${t('작품 링크 복사','Copy artwork link')}</button><span class="share-status" role="status"></span></span><button class="close" aria-label="Close">${icon('close')}</button></div><div class="view">${img(w)}</div><div class="bar">${arrow('prev')}<div>${esc(w.title)}<small class="note">${meta(w)}</small>${sold(w)}${w.description?`<small class="work-description">${esc(w.description)}</small>`:''}</div>${arrow('next')}</div>`
+ $('.viewer').innerHTML=`<div class="tools">${num(pos+1)} / ${num(items.length)}<span class="share-controls"><button type="button" class="share-work" aria-live="polite">${t('작품 링크 복사','Copy artwork link')}</button><span class="share-status" role="status"></span></span><button class="close" aria-label="Close">${icon('close')}</button></div><div class="view">${img(w)}</div><div class="bar">${arrow('prev')}<div>${esc(w.title)}${detailMeta(w)}${sold(w)}${w.description?`<small class="work-description">${esc(w.description)}</small>`:''}</div>${arrow('next')}</div>`
  $('.share-work').onclick=e=>copyArtworkLink(w,e.currentTarget)
  const area=$('.view')
  $('.close').onclick=()=>dialog.close()
@@ -82,15 +95,6 @@ async function view(i){
  $('.viewer .next').onclick=()=>view(pos+1)
  swipe(area,n=>view(pos+n))
 }
-function play(){
- clearInterval(timer)
- if(page!=='home'||!$('.play'))return
- $('.play').innerHTML=icon(paused?'play':'pause')
- $('.play').ariaLabel=paused?t('자동 재생','Play'):t('일시 정지','Pause')
- if(!paused&&!dialog.open&&!document.hidden)timer=setInterval(()=>change(1),8500)
-}
-dialog.onclose=play
-document.onvisibilitychange=play
 function change(n){
  let stage=$('.stage'),token=++serial
  slide=(slide+n+items.length)%items.length
@@ -102,10 +106,9 @@ function change(n){
  while(stage.children.length>1)stage.firstChild.remove()
  el.className=stage.childElementCount?(n<0?'backward':'forward'):'first'
  stage.append(el)
- $('.caption').innerHTML='<span>'+soldDot(w)+esc(w.title)+'</span><small>'+esc(w.year)+'</small>'
+ $('.slide-announcement').textContent=[w.title,w.year].filter(Boolean).join(' · ')
  $('.current').textContent=num(slide+1)
  $('.track i').style.width=100*(slide+1)/items.length+'%'
- play()
  }
  el.decode().then(show,show)
 }
@@ -114,14 +117,12 @@ function home(){
  if(!items.length)items=d.painting.slice(0,5)
  if(!items.length){$('.showcase').textContent=d.quote[+en];return}
  slide=0
- $('.showcase').innerHTML=`<button class="stage" aria-label="${t('작품 확대','View artwork')}"></button>
- <div class="bar"><button class="caption" aria-live="polite"></button><div class="controls">${arrow('prev')}<span class="current">01</span><span class="track"><i></i></span><span class="total">${num(items.length)}</span>${arrow('next')}<button class="play"></button></div></div>
- <section class="motto">${icon('star')}<blockquote>${en?esc(d.quote[1]):esc(d.quote[0]).replace('탐구하며, 보이지','탐구하며, <br class="mobile-break">보이지')}</blockquote></section>`
- $('.caption').onclick=$('.stage').onclick=()=>view(slide)
+ $('.showcase').innerHTML=`<button class="stage" aria-label="${t('회화 목록 보기','View paintings')}"></button>
+ <div class="bar"><span class="slide-announcement" aria-live="polite"></span><div class="controls">${arrow('prev')}<span class="current">01</span><span class="track"><i></i></span><span class="total">${num(items.length)}</span>${arrow('next')}</div></div>
+ <section class="motto"><blockquote>${en?esc(d.quote[1]):esc(d.quote[0]).replace('탐구하며, 보이지','탐구하며, <br class="mobile-break">보이지')}</blockquote></section>`
+ $('.stage').onclick=()=>{location.hash='painting'}
  $('.prev').onclick=()=>change(-1)
  $('.next').onclick=()=>change(1)
- $('.play').onclick=()=>{paused=!paused;play()}
- swipe($('.stage'),change)
  change(0)
 }
 function applyAllOrder(works,order){
@@ -139,9 +140,84 @@ function revealYear(){
  else if(left+active.offsetWidth>strip.clientWidth)strip.scrollLeft+=left+active.offsetWidth-strip.clientWidth
 }
 window.addEventListener('resize',revealYear)
+const illustrationTitles={
+ 12:'Wingdy, the Fairy of Happy Dreams',23:'Christmas for Everyone',30:'Wingdy’s Kingdom in the Clouds',32:'Wingdy’s Ordeal',33:'My Star',34:'A Vegetable Voyage into Space',35:'The Gingerbread House',36:'The Ladybug Sled',37:'A Rainy-Day Picnic',13:'Tree Planting Day',14:'The Clown',15:'Nap Time',16:'Berry’s Mistake',17:'The Taste of an Apple',18:'A Whale’s Dream',19:'A Cup of Coffee',20:'A Sweet, Cool Summer',21:'Trick or Treat!',22:'A Charming Magic Show',24:'Riding a Paintbrush',25:'A Concert in a Dream',26:'The Road to Dreamland',27:'Gimbap Is Delicious',28:'A Rabbit’s Dream',29:'A Meeting in the Moonlight',31:'A Romance of Flowers and Butterflies',38:'Wingdy and Friends in Winter',39:'Wingdy and Friends Get Ready for Christmas'
+}
+const storyEnglish=[
+ 'High above the world we live in, beyond the far reaches of the sky, lies a kingdom hidden in the clouds.',
+ 'When everyone falls asleep, the guardian angels who live there come down to the clouds and get busy.<br>One day, Wingdy, the youngest of the angels and the fairy of dreams, was taking a blissful nap in Mother Cloud’s arms.',
+ 'Jealous of the sight, a wicked dark cloud played a trick on Wingdy, who tumbled down to the human world with the rain...',
+ 'In this unfamiliar world, Wingdy happened to meet two toys, Topping and Berry, each with a story to tell.',
+ 'After much thought, the three decided to set out together on a journey of dreams,',
+ 'seeking out those in need of dreams and hope and bringing them small moments of happiness and good fortune.',
+ 'Smaller than the other siblings, with delicate wings and a body that never grew beyond infancy, Wingdy had been unable to love that small, unchanging self.',
+ 'But through many adventures and challenges with friends, Wingdy discovered a hidden potential,',
+ 'gradually learning to find self-understanding and self-love.<br><span class="story-break">Three friends, each carrying a different story and a different hurt, grow together as they discover the world.</span>',
+ 'And so begins the journey of dreams for Wingdy and friends.'
+]
+const peopleEnglish=[
+ ['Wingdy, the Fairy of Happy Dreams','A dream fairy who shares happy dreams from atop the clouds.<br>A round tummy, plump bottom, plump cheeks and a round face give Wingdy a distinctive charm.<br>Wisps of hair change with each emotion, and a tiny pair of cloud wings can be taken on and off.<br>Wingdy can become anything and travel anywhere, yet at first knows nothing of these remarkable powers.<br>Travelling with Topping and Berry, Wingdy grows in spirit and gradually discovers the boundless possibilities within.'],
+ ['Berry, Gentle and Considerate','Berry was a teddy bear who received all the love in the children’s secret hideout.<br>As time passed, the children grew up and left home one by one, leaving Berry alone in the empty hideout.<br>Lost in memories and longing, Berry waited endlessly for the children.<br>Then, as if by a miracle, Topping and Wingdy appeared, and Berry found happiness again.'],
+ ['Topping, the Lovable Little Rascal','Topping was one of Santa’s many Christmas presents.<br>On Christmas Day, Topping slipped through a little hole in the gift sack and was accidentally left behind.<br>Never having been loved, Topping struggles to express feelings and can be aloof and easily jealous.<br>Yet Topping is always cheerful and full of energy.<br>Living with friends, Topping gradually learns to get along with others and share in their lives.']
+]
+const localizedElements=new Map()
+function localized(el,english){
+ if(!localizedElements.has(el))localizedElements.set(el,el.innerHTML)
+ el.innerHTML=en?english:localizedElements.get(el)
+}
+function characterText(){
+ $('.character-tabs').ariaLabel=t('캐릭터','Character')
+ for(const link of all('[data-character-tab]'))link.textContent=t(link.dataset.ko,link.dataset.en)
+ localized($('.wingdy-story h2'),'The Story of Wingdy &amp; Friends')
+ all('.wingdy-story h2 ~ p').slice(0,10).forEach((p,i)=>localized(p,storyEnglish[i]))
+ localized($('#panel-people h2'),'Meet the Characters')
+ all('.wingdy-person').forEach((row,i)=>{
+  const [title,body]=peopleEnglish[i]
+  localized(row.querySelector('h3'),title)
+  localized(row.querySelector('p'),body)
+  row.querySelector('img').alt=row.querySelector('h3').textContent
+ })
+ localized($('#panel-works h2'),'Colored Pencil Illustrations')
+ localized($('#panel-digital h2'),'Digital')
+ const films=all('.video-grid figure')
+ const more=$('.digital-more')
+ const batch=4
+ function showFilms(count){
+  films.forEach((item,i)=>item.hidden=i>=count)
+  more.hidden=count>=films.length
+  more.textContent=t('더 보기','View more')
+  more.onclick=()=>showFilms(count+batch)
+ }
+ showFilms(more.dataset.ready?Math.max(batch,films.filter(item=>!item.hidden).length):batch)
+ more.dataset.ready="true"
+ for(const fig of films){
+  const caption=fig.querySelector('figcaption')
+  const label=fig.dataset.titleEn||{'media/haechi.mp4':'Happy Haechi','media/dragon.mp4':'May Everything Go Well'}[fig.querySelector('video').dataset.src]
+  if(label&&caption)localized(caption,esc(label))
+  const watch=fig.querySelector('.watch')
+  if(watch&&caption)watch.ariaLabel=t('영상 재생','Play video')+' · '+caption.textContent
+ }
+}
+function characterSection(anchor){
+ const active=anchor==='work'?'works':anchor||'story'
+ const links=all('[data-character-tab]')
+ const selected=links.find(a=>a.dataset.characterTab===active)||links[0]
+ for(const a of links){
+  document.getElementById(a.getAttribute('aria-controls')).hidden=a!==selected
+  if(a===selected)a.setAttribute('aria-current','page')
+  else a.removeAttribute('aria-current')
+ }
+ return selected.dataset.characterTab
+}
+function tileTitle(title){
+ const match=title?.match(/^(.+?)\s+(\([A-Za-z].*\))$/)
+ return match?esc(match[1])+' <span class="title-en">'+esc(match[2])+'</span>':esc(title)
+}
+
 function gallery(){
  const paint=page==='painting'
  items=d[page].filter(w=>!paint||(!year||(w.year||'?')===year)&&(!series||series===w.series))
+ if(!paint&&en)items=items.map(w=>({...w,title:w.titleEn||illustrationTitles[w.id]||w.title}))
  if(paint){
  items.sort((a,b)=>b.year.localeCompare(a.year))
  if(!year&&!series)applyAllOrder(items,d.paintingAllOrder)
@@ -169,6 +245,7 @@ function gallery(){
  }
  const grid=$('#'+page+' .grid')
  grid.nextElementSibling?.matches('.more')&&grid.nextElementSibling.remove()
+ thumbObserver?.disconnect()
  grid.replaceChildren()
  const more=document.createElement('button')
  more.className='more'
@@ -176,7 +253,8 @@ function gallery(){
  let offset=0
  function batch(){
  const start=offset
- grid.insertAdjacentHTML('beforeend',items.slice(start,start+12).map((w,j)=>`<button class="tile" data-i="${start+j}"><span class="photo">${img(w,true)}</span><div class="art-name">${soldDot(w)}${esc(w.title)}</div>${paint?'':'<div class="art-detail">'+meta(w)+'</div>'}</button>`).join('')||t('해당 작품이 없습니다.','No works found.'))
+ grid.insertAdjacentHTML('beforeend',items.slice(start,start+12).map((w,j)=>`<button class="tile" data-i="${start+j}"><span class="photo">${img(w,true)}</span><div class="art-name">${soldDot(w)}${tileTitle(w.title)}</div>${paint?'':'<div class="art-detail">'+meta(w)+'</div>'}</button>`).join('')||t('해당 작품이 없습니다.','No works found.'))
+ if(thumbObserver)for(const image of grid.querySelectorAll('img[data-thumb-src]'))thumbObserver.observe(image)
  offset=Math.min(start+12,items.length)
  if(offset===items.length)more.remove()
  else more.textContent=t('더 보기','View more')+'  ·  '+offset+' / '+items.length
@@ -255,7 +333,7 @@ function updateText(){
   b.setAttribute('aria-pressed',b.lang===document.documentElement.lang)
   b.onclick=()=>{if(languages.contains(b)){toggleLanguages(false);globe.focus()}en=b.lang==='en';try{localStorage.setItem('lang',b.lang)}catch{} updateText();render()}
  })
- $('.english-intro').hidden=!en
+ characterText()
  const languageKey=en?'english':'bio'
  const spacing=d.artistSpacing?.[proseScreen.matches?'mobile':'desktop']?.[languageKey]
  const lineBreaks={...d.artistLineBreaks?.[languageKey]}
@@ -294,7 +372,7 @@ function updateText(){
   const extra=proseScreen.matches?suffix.replace(/^\s*,\s*/,''):suffix
   return '<div class="cv-row"><span>'+esc(date)+'</span><span><strong>'+esc(primary)+'</strong>'+(extra?'<small>'+esc(extra)+'</small>':'')+'</span></div>'
  }).join('')+'</div></div>').join('')
- const records=[...(posts||[])]
+ const records=(posts||[]).map(w=>en?{...w,title:w.titleEn||w.title,body:w.bodyEn||w.body}:w)
 
  const newsDateKey=value=>{const m=String(value||'').match(/^(\d{4})[./-](\d{1,2})(?:[./-](\d{1,2}))?/);return m?Number(m[1])*10000+Number(m[2])*100+Number(m[3]||0):0}
  const noticeSort=(a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||newsDateKey(b.date)-newsDateKey(a.date)
@@ -307,21 +385,17 @@ function updateText(){
   const slice=notices.slice(0,noticeShown)
   noticeList.innerHTML=slice.map(s=>{
    const url=/^https?:\/\//i.test(s.link||'')?s.link:''
-   if(s.mobileOnly&&!s.body&&!url)return '<div class="news-notice schedule">'+esc(s.title)+'</div>'
+   if(!s.body&&!url)return '<div class="news-notice schedule">'+esc(s.title)+'</div>'
    return '<details class="news-notice"><summary><span class="notice-title">'+(s.pinned?'<span class="notice-pin">'+t('고정','Pinned')+'</span>':'')+esc(s.title)+'</span><time class="notice-date">'+esc(s.date)+'</time></summary>'+(s.body?'<div class="notice-body">'+esc(s.body)+'</div>':'')+(url?'<div class="notice-body"><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+t('자세히 보기','Read more')+'</a></div>':'')+'</details>'
   }).join('')
-  if(proseScreen.matches&&!notices.length&&posts)noticeList.textContent=t('현재 소식이 없습니다.','There is no news at the moment.')
+  if(!notices.length&&posts)noticeList.textContent=t('현재 소식이 없습니다.','There is no news at the moment.')
   noticeMore.hidden=noticeShown>=notices.length
  }
  drawNotices()
  noticeMore.textContent=t('더보기 +','Show more +')
  noticeMore.onclick=()=>{noticeShown=Math.min(noticeShown+3,notices.length);drawNotices()}
- $('#news-notices .news-section-title').innerHTML=t('공지사항 <span>NOTICE</span>','Notices <span>NOTICE</span>')
- $('#artist-news .news-section-title').innerHTML=t('작가소식 <span>ARTIST NEWS</span>','Artist news <span>ARTIST NEWS</span>')
- if(proseScreen.matches){
-  $('#news-notices .news-section-title').innerHTML=t('공지사항 <span>Notice</span>','Notice')
-  $('#artist-news .news-section-title').innerHTML=t('작가소식 <span>Artist News</span>','Artist News')
- }
+ $('#news-notices .news-section-title').innerHTML=t('공지 사항 <span>Notice</span>','Notice')
+ $('#artist-news .news-section-title').innerHTML=t('작가 소식 <span>Artist News</span>','Artist News')
  const news=records.filter(w=>w.section!=='notice'&&w.type!=='방명록')
  news.sort((a,b)=>newsDateKey(b.date)-newsDateKey(a.date))
  const categoryLabels={
@@ -334,7 +408,7 @@ function updateText(){
   grid.innerHTML=items.map(s=>{
   const url=/^https?:\/\//i.test(s.link||'')?s.link:'',photos=(s.photos||[]).filter(p=>/^media\/stories\/[a-z0-9-]+\.(webp|jpg)$/.test(p)),showImage=s.format!=='text'&&photos.length>0
   const linkLabel=(categoryLabels[s.type]||['작가소식','Artist news'])[en?1:0]
-  const image=showImage?'<button class="news-image-button" type="button" aria-label="'+esc(s.title)+' 전체 이미지 보기"><img class="news-thumb'+(photos[0].includes('hyehwa-art-fair')?' news-thumb-hyehwa':'')+'" loading="lazy" draggable="false" alt="'+esc(s.title)+'" src="'+photos[0]+'"></button>':'<div class="news-image-placeholder" aria-hidden="true"></div>'
+  const image=showImage?'<button class="news-image-button" type="button" aria-label="'+esc(s.title)+t(' 전체 이미지 보기',' — View full image')+'"><img class="news-thumb'+(photos[0].includes('hyehwa-art-fair')?' news-thumb-hyehwa':'')+'" loading="lazy" draggable="false" alt="'+esc(s.title)+'" src="'+photos[0]+'"></button>':'<div class="news-image-placeholder" aria-hidden="true"></div>'
   return '<article class="news-card">'+image+'<div class="news-copy"><time class="news-date">'+esc(s.date)+'</time><h2>'+esc(s.title)+'</h2>'+(s.body?'<p class="news-body">'+esc(s.body)+'</p>':'')+(url?'<a class="news-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+linkLabel+'</a>':'')+'</div></article>'
   }).join('')
   section.append(grid)
@@ -347,7 +421,7 @@ function updateText(){
  $('#newsImageClose').onclick=()=>newsDialog.close()
  newsDialog.onclick=e=>{if(e.target===newsDialog)newsDialog.close()}
  newsDialog.onclose=()=>document.documentElement.classList.remove('news-image-open')
- if(message)message.textContent=t(intro,'For exhibitions, artwork purchases, collaborations, and commissions, please contact me by DM, email, or phone.')
+ if(message)message.innerHTML=t(esc(intro).replace(' DM이나',' <br class="contact-break">DM이나'),'For exhibitions, artwork purchases, collaborations, and commissions, please contact me by DM, email, or phone.')
  const mail=contactArea.querySelector('.contact-email,a[href^="mailto:"]')
  const phone=contactArea.querySelector('.contact-phone,a[href^="tel:"]')
  for(const [link,value,url] of [[mail,d.email,'mailto:'+d.email],[phone,d.phone,'tel:'+d.phone.replace(/[^\d+]/g,'')]]){
@@ -402,7 +476,7 @@ function render(){
  viewRequest++
  setMenu(false)
  toggleLanguages(false)
- clearInterval(timer);serial++
+ serial++
  if(dialog.open)dialog.close()
 
  const previousPage=page
@@ -418,11 +492,12 @@ function render(){
   if(active)link.setAttribute('aria-current','page')
   else link.removeAttribute('aria-current')
  }
+ const panel=key==='character'?characterSection(anchor):null
  const sections=all('main>section')
  page=sections.some(s=>s.id===key)?key:'home'
  for(const s of sections){
   s.hidden=s.id!==page
-  for(const v of s.querySelectorAll('video')){if(s.hidden)v.pause();else if(!v.hasAttribute('src')){
+  for(const v of s.querySelectorAll('video')){if(s.hidden||v.closest('section[hidden]'))v.pause();else if(!v.hasAttribute('src')){
    if(!v.previousElementSibling){
     const b=document.createElement('button'),image=document.createElement('img'),play=document.createElement('span')
     b.className='watch';b.type='button'
@@ -437,9 +512,9 @@ function render(){
  for(const a of all('header nav a'))a.classList.toggle('active',a.hash==='#'+page)
  if(page==='story')loadPosts()
  if(page==='home')home()
- if(page==='painting'||page==='character'){year=series='';gallery()}
+ if(page==='painting'||(page==='character'&&panel==='works')){year=series='';gallery()}
  if(page!=='artist'||previousPage!=='artist')window.scrollTo(0,0)
- if(page==='character'&&anchor==='works')document.getElementById(anchor)?.scrollIntoView()
+
  if((page==='painting'||page==='character')&&anchor==='work'){
   const artwork=items.findIndex(item=>String(item.id)===workId)
   if(artwork>=0)view(artwork)
