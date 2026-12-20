@@ -59,9 +59,19 @@ async function copyArtworkLink(work,button){
   field.focus();field.select()
  }
 }
-function view(i){
- pos=(i+items.length)%items.length
- let w=items[pos]
+let viewRequest=0
+async function view(i){
+ const request=++viewRequest
+ const target=(i+items.length)%items.length
+ const w=items[target]
+ const wasOpen=dialog.open
+ if(matchMedia('(max-width:700px)').matches){
+  const ready=new Image()
+  ready.src=detail(w)
+  try{await ready.decode()}catch{/* Keep the normal image fallback on load failure. */}
+  if(request!==viewRequest||dialog.open!==wasOpen||items[target]!==w)return
+ }
+ pos=target
  if(!dialog.open)dialog.showModal()
  $('.viewer').innerHTML=`<div class="tools">${num(pos+1)} / ${num(items.length)}<span class="share-controls"><button type="button" class="share-work" aria-live="polite">${t('작품 링크 복사','Copy artwork link')}</button><span class="share-status" role="status"></span></span><button class="close" aria-label="Close">${icon('close')}</button></div><div class="view">${img(w)}</div><div class="bar">${arrow('prev')}<div>${esc(w.title)}<small class="note">${meta(w)}</small>${sold(w)}${w.description?`<small class="work-description">${esc(w.description)}</small>`:''}</div>${arrow('next')}</div>`
  $('.share-work').onclick=e=>copyArtworkLink(w,e.currentTarget)
@@ -106,7 +116,7 @@ function home(){
  slide=0
  $('.showcase').innerHTML=`<button class="stage" aria-label="${t('작품 확대','View artwork')}"></button>
  <div class="bar"><button class="caption" aria-live="polite"></button><div class="controls">${arrow('prev')}<span class="current">01</span><span class="track"><i></i></span><span class="total">${num(items.length)}</span>${arrow('next')}<button class="play"></button></div></div>
- <section class="motto">${icon('star')}<blockquote>${esc(d.quote[+en])}</blockquote></section>`
+ <section class="motto">${icon('star')}<blockquote>${en?esc(d.quote[1]):esc(d.quote[0]).replace('탐구하며, 보이지','탐구하며, <br class="mobile-break">보이지')}</blockquote></section>`
  $('.caption').onclick=$('.stage').onclick=()=>view(slide)
  $('.prev').onclick=()=>change(-1)
  $('.next').onclick=()=>change(1)
@@ -119,6 +129,16 @@ function applyAllOrder(works,order){
  const ranks=new Map(order.map((id,i)=>[id,i]))
  return works.sort((a,b)=>(ranks.get(a.id)??order.length)-(ranks.get(b.id)??order.length))
 }
+function revealYear(){
+ const strip=$('.year-strip')
+ if(!strip?.clientWidth)return
+ const active=strip.querySelector('.active')
+ if(!active){strip.scrollLeft=0;return}
+ const left=active.offsetLeft-strip.scrollLeft
+ if(left<0)strip.scrollLeft=active.offsetLeft
+ else if(left+active.offsetWidth>strip.clientWidth)strip.scrollLeft+=left+active.offsetWidth-strip.clientWidth
+}
+window.addEventListener('resize',revealYear)
 function gallery(){
  const paint=page==='painting'
  items=d[page].filter(w=>!paint||(!year||(w.year||'?')===year)&&(!series||series===w.series))
@@ -127,7 +147,14 @@ function gallery(){
  if(!year&&!series)applyAllOrder(items,d.paintingAllOrder)
  const filters=(values,active,key)=>`<div class="filters filters-${key}">${['',...values].map(v=>`<button class="${active===v?'active':''}" aria-pressed="${active===v}" data-${key}="${esc(v)}">${v==='?'?t('연도 미상','Undated'):esc(v)||(key==='year'?'ALL':t('전체 연작','All series'))}</button>`).join('')}</div>`
  const groups=[...new Set(d.painting.map(w=>w.series).filter(Boolean))]
+ const lastOffset=$('.year-strip')?.scrollLeft||0
  $('#filters').innerHTML=filters([...new Set(d.painting.map(w=>w.year||'?'))].sort((a,b)=>(+b||0)-(+a||0)),year,'year')+(groups.length?filters(groups,series,'series'):'')
+ const strip=document.createElement('div')
+ strip.className='year-strip'
+ strip.append(...document.querySelectorAll('.filters-year button:not(:first-child)'))
+ $('.filters-year').append(strip)
+ strip.scrollLeft=lastOffset
+ revealYear()
  $('#filters').onclick=e=>{
   const button=e.target.closest('button')
   if(!button)return
@@ -166,6 +193,35 @@ const contactArea=$('#contact')
 const message=contactArea.querySelector('.contact-message-text')||contactArea.querySelector('p')
 const intro=message?.textContent||''
 const globe=$('.globe'),languages=$('#languages')
+const menuToggle=$('.menu-toggle')
+function setMenu(open){
+ menuToggle.setAttribute('aria-expanded',String(open))
+ if(open)toggleLanguages(false)
+}
+menuToggle.onclick=()=>setMenu(menuToggle.getAttribute('aria-expanded')!=='true')
+// Commit mobile navigation and collapse the menu in the same paint.
+$('header').addEventListener('click',event=>{
+ const link=event.target.closest('a[href^="#"]')
+ if(!link||!matchMedia('(max-width:700px)').matches||event.defaultPrevented||
+    event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+ if(link.hash!==location.hash){
+  history.pushState(null,'',link.hash)
+  render()
+ }
+ event.preventDefault()
+ setMenu(false)
+ window.scrollTo(0,0)
+})
+document.addEventListener('click',event=>{
+ if(!menuToggle.contains(event.target))setMenu(false)
+})
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&menuToggle.getAttribute('aria-expanded')==='true'){
+  setMenu(false)
+  menuToggle.focus()
+ }
+})
+matchMedia('(max-width:700px)').addEventListener('change',()=>setMenu(false))
 function toggleLanguages(open){
  languages.hidden=!open
  globe.setAttribute('aria-expanded',String(open))
@@ -187,19 +243,29 @@ async function loadPosts(){
  if(Array.isArray(result)){posts=result;updateText()}
  }catch{if(page==='story')$('#entries').insertAdjacentText('afterbegin',t('새 글을 불러오지 못했습니다. ','Unable to load recent posts. '))}
 }
+const proseScreen=matchMedia('(max-width:700px)')
+proseScreen.addEventListener('change',()=>updateText())
 function updateText(){
  document.documentElement.lang=en?'en':'ko'
  $('.artist-tabs').setAttribute('aria-label',t('작가 정보','Artist information'))
- $('[data-artist-tab="bio"]').textContent=t('작가소개','Biography')
- $('[data-artist-tab="statement"]').textContent=t('작가노트','Statement')
- $('[data-artist-tab="cv"]').textContent=t('작가이력','CV')
+ $('[data-artist-tab="bio"]').textContent=t('작가 소개','Biography')
+ $('[data-artist-tab="statement"]').textContent=t('작가 노트','Statement')
+ $('[data-artist-tab="cv"]').textContent=t('작가 이력','CV')
  all('.language button').forEach(b=>{
   b.setAttribute('aria-pressed',b.lang===document.documentElement.lang)
   b.onclick=()=>{if(languages.contains(b)){toggleLanguages(false);globe.focus()}en=b.lang==='en';try{localStorage.setItem('lang',b.lang)}catch{} updateText();render()}
  })
  $('.english-intro').hidden=!en
- const [ph,bio,note]=en?d.english:d.bio
- const lineBreaks=d.artistLineBreaks?.[en?'english':'bio']
+ const languageKey=en?'english':'bio'
+ const spacing=d.artistSpacing?.[proseScreen.matches?'mobile':'desktop']?.[languageKey]
+ const lineBreaks={...d.artistLineBreaks?.[languageKey]}
+ const [ph,bio,note]=d[languageKey].map((text,i)=>{
+  const custom=spacing?.[i]
+  const use=typeof custom==='string' && custom.replace(/[ \n]/g,'')===text.replace(/[ \n]/g,'')
+  if(i<3) $(['#philosophy','#biography','#note'][i]).classList.toggle('custom-spacing',use)
+  if(use) lineBreaks[i]=true
+  return use?custom:text
+ })
  const artistText=(index,text,legacy)=>lineBreaks?.[index]?
   '<div class="artist-plain-text">'+esc(text)+'</div>':legacy(text)
  if(lineBreaks?.[0]){
@@ -207,18 +273,26 @@ function updateText(){
  }else{
  $('#philosophy').innerHTML=artistText(0,ph,text=>esc(text.trim().replace(/\s*\n\s*/g,' ')))
  }
- $('#biography').innerHTML=artistText(1,bio,paragraphs)
- $('#note').innerHTML=artistText(2,note,paragraphs)
+ for(const [index,selector,text] of [[1,'#biography',bio],[2,'#note',note]]){
+  const markup=artistText(index,text,paragraphs)
+  $(selector).innerHTML=lineBreaks?.[index]?markup.replace(/\n{2,}/g,'<span class="paragraph-space">$&</span>'):markup
+ }
  const history=d.noteHistory||[]
- $('#noteArchive').innerHTML=history.length?'<details><summary>'+t('이전 작가노트 보기','Previous statements')+'</summary>'+history.map(w=>'<details><summary>'+esc(w.label)+'</summary>'+(w.lineBreaks?.[en?'en':'ko']?'<div class="artist-plain-text">'+esc(en?w.en:w.ko)+'</div>':paragraphs(en?w.en:w.ko))+'</details>').join('')+'</details>':''
+ $('#noteArchive').innerHTML=history.length?'<details><summary>'+t('이전 작가 노트 보기','Previous statements')+'</summary>'+history.map(w=>'<details><summary>'+esc(w.label)+'</summary>'+(w.lineBreaks?.[en?'en':'ko']?'<div class="artist-plain-text">'+esc(en?w.en:w.ko)+'</div>':paragraphs(en?w.en:w.ko))+'</details>').join('')+'</details>':''
 
  $('#artist .prose h2').innerHTML=en?'Artist Biography':'작가 소개 <span class="english-subtitle">Artist Biography</span>'
- $('#artist-statement h2').innerHTML=en?'Artist Statement':'작가노트 <span class="english-subtitle">Artist Statement</span>'
- $('#cv').innerHTML=en?'CV':'작가 이력 <span class="english-subtitle">CV</span>'
- $('#career').innerHTML=d.cv.map(c=>'<h3>'+esc(en?c.head.split('|').pop():c.head)+'</h3>'+c.rows.map(row=>{
+ $('#artist-statement h2').innerHTML=en?'Artist Statement':'작가 노트 <span class="english-subtitle">Artist Statement</span>'
+ $('#cv').innerHTML=en?'Curriculum Vitae':'작가 이력 <span class="english-subtitle">Curriculum Vitae</span>'
+ $('#career').innerHTML=d.cv.map(c=>'<div class="cv-group"><h3>'+esc(en?c.head.split('|').pop():c.head).replace(/\s*\|\s*(.*)$/,'<small>$1</small>')+'</h3><div>'+c.rows.map(row=>{
   let [date,...title]=row.split(' | ')
-  return '<div class="cv-row"><span>'+esc(date)+'</span><span>'+esc(title.join(' | '))+'</span></div>'
- }).join('')).join('')
+  const entry=title.join(' | ')
+  const primary=entry.match(/^.*?》/)?.[0] ||
+   (/전시|개인전|단체전|아트페어|Exhibitions|Art Fairs/i.test(c.head)
+    ?entry.split(/, | \(|(?<=아트북 전시) /)[0]
+    :entry.split(/(?<=상|입선|특선), |(?<=특별상)(?=\()/)[0])
+  const extra=entry.slice(primary.length)
+  return '<div class="cv-row"><span>'+esc(date)+'</span><span><strong>'+esc(primary)+'</strong>'+(extra?'<small>'+esc(extra)+'</small>':'')+'</span></div>'
+ }).join('')+'</div></div>').join('')
  const records=[...(posts||[])]
 
  const newsDateKey=value=>{const m=String(value||'').match(/^(\d{4})[./-](\d{1,2})(?:[./-](\d{1,2}))?/);return m?Number(m[1])*10000+Number(m[2])*100+Number(m[3]||0):0}
@@ -226,7 +300,7 @@ function updateText(){
  const notices=records.filter(w=>w.section==='notice').sort(noticeSort)
  const noticeArea=$('#news-notices'),noticeList=$('#notice-list'),noticeMore=$('#notice-more')
  noticeArea.hidden=false
- noticeList.replaceChildren();noticeMore.hidden=false
+ noticeList.replaceChildren()
  let noticeShown=Math.min(3,notices.length)
  const drawNotices=()=>{
   const slice=notices.slice(0,noticeShown)
@@ -234,7 +308,7 @@ function updateText(){
    const url=/^https?:\/\//i.test(s.link||'')?s.link:''
    return '<details class="news-notice"><summary><span class="notice-title">'+(s.pinned?'<span class="notice-pin">'+t('고정','Pinned')+'</span>':'')+esc(s.title)+'</span><time class="notice-date">'+esc(s.date)+'</time></summary>'+(s.body?'<div class="notice-body">'+esc(s.body)+'</div>':'')+(url?'<div class="notice-body"><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+t('자세히 보기','Read more')+'</a></div>':'')+'</details>'
   }).join('')
-  noticeMore.disabled=noticeShown>=notices.length
+  noticeMore.hidden=noticeShown>=notices.length
  }
  drawNotices()
  noticeMore.textContent=t('더보기 +','Show more +')
@@ -318,6 +392,8 @@ function updateText(){
 
 }
 function render(){
+ viewRequest++
+ setMenu(false)
  toggleLanguages(false)
  clearInterval(timer);serial++
  if(dialog.open)dialog.close()
